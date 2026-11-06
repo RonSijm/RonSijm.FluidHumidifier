@@ -673,6 +673,8 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
 
     private List<Timestream.TableFactory> TimestreamTableFactories { get; set; } = [];
 
+    private List<Backup.BackupAccessPointFactory> BackupAccessPointFactories { get; set; } = [];
+
     private List<Backup.BackupPlanFactory> BackupPlanFactories { get; set; } = [];
 
     private List<Backup.BackupSelectionFactory> BackupSelectionFactories { get; set; } = [];
@@ -760,6 +762,8 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     private List<Glue.BlueprintFactory> GlueBlueprintFactories { get; set; } = [];
 
     private List<Bedrock.DataAutomationLibraryFactory> DataAutomationLibraryFactories { get; set; } = [];
+
+    private List<Bedrock.DataAutomationLibraryIngestionJobFactory> DataAutomationLibraryIngestionJobFactories { get; set; } = [];
 
     private List<Bedrock.DataAutomationProjectFactory> DataAutomationProjectFactories { get; set; } = [];
 
@@ -1832,6 +1836,8 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     private List<DirectConnect.PrivateVirtualInterfaceFactory> PrivateVirtualInterfaceFactories { get; set; } = [];
 
     private List<DirectConnect.PublicVirtualInterfaceFactory> PublicVirtualInterfaceFactories { get; set; } = [];
+
+    private List<DirectConnect.ResiliencyGroupFactory> ResiliencyGroupFactories { get; set; } = [];
 
     private List<DirectConnect.TransitVirtualInterfaceFactory> TransitVirtualInterfaceFactories { get; set; } = [];
 
@@ -3249,6 +3255,8 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
 
     private List<OSIS.PipelineBlueprintFactory> PipelineBlueprintFactories { get; set; } = [];
 
+    private List<OSIS.PipelineEndpointFactory> PipelineEndpointFactories { get; set; } = [];
+
     private List<Oam.SinkFactory> SinkFactories { get; set; } = [];
 
     private List<ObservabilityAdmin.DatasetIntegrationFactory> DatasetIntegrationFactories { get; set; } = [];
@@ -4184,6 +4192,8 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     private List<WorkSpaces.WorkSpaceApplicationFactory> WorkSpaceApplicationFactories { get; set; } = [];
 
     private List<WorkSpaces.WorkspaceBundleFactory> WorkspaceBundleFactories { get; set; } = [];
+
+    private List<WorkSpaces.WorkspaceImageFactory> WorkspaceImageFactories { get; set; } = [];
 
     private List<WorkSpaces.WorkspaceIpGroupFactory> WorkspaceIpGroupFactories { get; set; } = [];
 
@@ -6531,6 +6541,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public Backup.BackupAccessPointFactory WithBackupAccessPoint(string resourceName = null, Action<Humidifier.Backup.BackupAccessPoint> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new Backup.BackupAccessPointFactory(resourceName, resourceFactoryAction));
+        BackupAccessPointFactories.Add(factory);
+        return factory;
+    }
+
     public Backup.BackupPlanFactory WithBackupPlan(string resourceName = null, Action<Humidifier.Backup.BackupPlan> resourceFactoryAction = null)
     {
         var factory = this.CreateSubFactory(() => new Backup.BackupPlanFactory(resourceName, resourceFactoryAction));
@@ -6836,6 +6853,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new Bedrock.DataAutomationLibraryFactory(resourceName, resourceFactoryAction));
         DataAutomationLibraryFactories.Add(factory);
+        return factory;
+    }
+
+    public Bedrock.DataAutomationLibraryIngestionJobFactory WithDataAutomationLibraryIngestionJob(string resourceName = null, Action<Humidifier.Bedrock.DataAutomationLibraryIngestionJob> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new Bedrock.DataAutomationLibraryIngestionJobFactory(resourceName, resourceFactoryAction));
+        DataAutomationLibraryIngestionJobFactories.Add(factory);
         return factory;
     }
 
@@ -10588,6 +10612,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new DirectConnect.PublicVirtualInterfaceFactory(resourceName, resourceFactoryAction));
         PublicVirtualInterfaceFactories.Add(factory);
+        return factory;
+    }
+
+    public DirectConnect.ResiliencyGroupFactory WithResiliencyGroup(string resourceName = null, Action<Humidifier.DirectConnect.ResiliencyGroup> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new DirectConnect.ResiliencyGroupFactory(resourceName, resourceFactoryAction));
+        ResiliencyGroupFactories.Add(factory);
         return factory;
     }
 
@@ -15547,6 +15578,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public OSIS.PipelineEndpointFactory WithPipelineEndpoint(string resourceName = null, Action<Humidifier.OSIS.PipelineEndpoint> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new OSIS.PipelineEndpointFactory(resourceName, resourceFactoryAction));
+        PipelineEndpointFactories.Add(factory);
+        return factory;
+    }
+
     public Oam.SinkFactory WithSink(string resourceName = null, Action<Humidifier.Oam.Sink> resourceFactoryAction = null)
     {
         var factory = this.CreateSubFactory(() => new Oam.SinkFactory(resourceName, resourceFactoryAction));
@@ -18823,6 +18861,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public WorkSpaces.WorkspaceImageFactory WithWorkspaceImage(string resourceName = null, Action<Humidifier.WorkSpaces.WorkspaceImage> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new WorkSpaces.WorkspaceImageFactory(resourceName, resourceFactoryAction));
+        WorkspaceImageFactories.Add(factory);
+        return factory;
+    }
+
     public WorkSpaces.WorkspaceIpGroupFactory WithWorkspaceIpGroup(string resourceName = null, Action<Humidifier.WorkSpaces.WorkspaceIpGroup> resourceFactoryAction = null)
     {
         var factory = this.CreateSubFactory(() => new WorkSpaces.WorkspaceIpGroupFactory(resourceName, resourceFactoryAction));
@@ -21238,6 +21283,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public Backup.BackupAccessPointFactory WithBackupAccessPoint(Action<Humidifier.Backup.BackupAccessPoint> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new Backup.BackupAccessPointFactory(resourceName, resourceFactoryAction));
+        BackupAccessPointFactories.Add(factory);
+        return factory;
+    }
+
     public Backup.BackupPlanFactory WithBackupPlan(Action<Humidifier.Backup.BackupPlan> resourceFactoryAction = null, string resourceName = null)
     {
         var factory = this.CreateSubFactory(() => new Backup.BackupPlanFactory(resourceName, resourceFactoryAction));
@@ -21543,6 +21595,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new Bedrock.DataAutomationLibraryFactory(resourceName, resourceFactoryAction));
         DataAutomationLibraryFactories.Add(factory);
+        return factory;
+    }
+
+    public Bedrock.DataAutomationLibraryIngestionJobFactory WithDataAutomationLibraryIngestionJob(Action<Humidifier.Bedrock.DataAutomationLibraryIngestionJob> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new Bedrock.DataAutomationLibraryIngestionJobFactory(resourceName, resourceFactoryAction));
+        DataAutomationLibraryIngestionJobFactories.Add(factory);
         return factory;
     }
 
@@ -25295,6 +25354,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new DirectConnect.PublicVirtualInterfaceFactory(resourceName, resourceFactoryAction));
         PublicVirtualInterfaceFactories.Add(factory);
+        return factory;
+    }
+
+    public DirectConnect.ResiliencyGroupFactory WithResiliencyGroup(Action<Humidifier.DirectConnect.ResiliencyGroup> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new DirectConnect.ResiliencyGroupFactory(resourceName, resourceFactoryAction));
+        ResiliencyGroupFactories.Add(factory);
         return factory;
     }
 
@@ -30254,6 +30320,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public OSIS.PipelineEndpointFactory WithPipelineEndpoint(Action<Humidifier.OSIS.PipelineEndpoint> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new OSIS.PipelineEndpointFactory(resourceName, resourceFactoryAction));
+        PipelineEndpointFactories.Add(factory);
+        return factory;
+    }
+
     public Oam.SinkFactory WithSink(Action<Humidifier.Oam.Sink> resourceFactoryAction = null, string resourceName = null)
     {
         var factory = this.CreateSubFactory(() => new Oam.SinkFactory(resourceName, resourceFactoryAction));
@@ -33527,6 +33600,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new WorkSpaces.WorkspaceBundleFactory(resourceName, resourceFactoryAction));
         WorkspaceBundleFactories.Add(factory);
+        return factory;
+    }
+
+    public WorkSpaces.WorkspaceImageFactory WithWorkspaceImage(Action<Humidifier.WorkSpaces.WorkspaceImage> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new WorkSpaces.WorkspaceImageFactory(resourceName, resourceFactoryAction));
+        WorkspaceImageFactories.Add(factory);
         return factory;
     }
 
