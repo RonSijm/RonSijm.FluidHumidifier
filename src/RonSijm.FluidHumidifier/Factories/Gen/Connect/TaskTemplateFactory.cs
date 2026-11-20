@@ -11,6 +11,8 @@ public class TaskTemplateFactory(string resourceName = null, Action<Humidifier.C
 
     internal List<InnerTaskTemplateFieldFactory> FieldsFactories { get; set; } = [];
 
+    internal InnerTaskTemplateContactHooksFactory ContactHooksFactory { get; set; }
+
     internal InnerTaskTemplateConstraintsFactory ConstraintsFactory { get; set; }
 
     protected override Humidifier.Connect.TaskTemplate Create()
@@ -36,6 +38,7 @@ public class TaskTemplateFactory(string resourceName = null, Action<Humidifier.C
 
         result.Defaults = DefaultsFactories.Any() ? DefaultsFactories.Select(x => x.Build()).ToList() : null;
         result.Fields = FieldsFactories.Any() ? FieldsFactories.Select(x => x.Build()).ToList() : null;
+        result.ContactHooks ??= ContactHooksFactory?.Build();
         result.Constraints ??= ConstraintsFactory?.Build();
     }
 
@@ -55,6 +58,12 @@ public static class TaskTemplateFactoryExtensions
         parentFactory.FieldsFactories.Add(factory);
         return CombinedResultFactory.Create(parentFactory, factory);
     }
+    public static CombinedResult<TaskTemplateFactory, InnerTaskTemplateContactHooksFactory> WithContactHooks(this TaskTemplateFactory parentFactory, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null)
+    {
+        parentFactory.ContactHooksFactory = new InnerTaskTemplateContactHooksFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.ContactHooksFactory);
+    }
+
     public static CombinedResult<TaskTemplateFactory, InnerTaskTemplateConstraintsFactory> WithConstraints(this TaskTemplateFactory parentFactory, Action<Humidifier.Connect.TaskTemplateTypes.Constraints> subFactoryAction = null)
     {
         parentFactory.ConstraintsFactory = new InnerTaskTemplateConstraintsFactory(subFactoryAction);
@@ -89,6 +98,20 @@ public static class TaskTemplateFactoryExtensions
     public static CombinedResult<T1, T2, TaskTemplateFactory, T3, T4, InnerTaskTemplateFieldFactory> WithFields<T1, T2, T3, T4>(this CombinedResult<T1, T2, TaskTemplateFactory, T3, T4> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.Field> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithFields(combinedResult.T3, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, TaskTemplateFactory, T4, InnerTaskTemplateFieldFactory> WithFields<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, TaskTemplateFactory, T4> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.Field> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithFields(combinedResult.T4, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, T4, TaskTemplateFactory, InnerTaskTemplateFieldFactory> WithFields<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, TaskTemplateFactory> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.Field> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithFields(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<TaskTemplateFactory, T1, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1>(this CombinedResult<TaskTemplateFactory, T1> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, WithContactHooks(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, TaskTemplateFactory, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1>(this CombinedResult<T1, TaskTemplateFactory> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, WithContactHooks(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<TaskTemplateFactory, T1, T2, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1, T2>(this CombinedResult<TaskTemplateFactory, T1, T2> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithContactHooks(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, TaskTemplateFactory, T2, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1, T2>(this CombinedResult<T1, TaskTemplateFactory, T2> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithContactHooks(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, TaskTemplateFactory, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1, T2>(this CombinedResult<T1, T2, TaskTemplateFactory> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithContactHooks(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<TaskTemplateFactory, T1, T2, T3, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1, T2, T3>(this CombinedResult<TaskTemplateFactory, T1, T2, T3> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithContactHooks(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, TaskTemplateFactory, T2, T3, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1, T2, T3>(this CombinedResult<T1, TaskTemplateFactory, T2, T3> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithContactHooks(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, TaskTemplateFactory, T3, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1, T2, T3>(this CombinedResult<T1, T2, TaskTemplateFactory, T3> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithContactHooks(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, TaskTemplateFactory, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1, T2, T3>(this CombinedResult<T1, T2, T3, TaskTemplateFactory> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithContactHooks(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<TaskTemplateFactory, T1, T2, T3, T4, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1, T2, T3, T4>(this CombinedResult<TaskTemplateFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithContactHooks(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, TaskTemplateFactory, T2, T3, T4, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1, T2, T3, T4>(this CombinedResult<T1, TaskTemplateFactory, T2, T3, T4> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithContactHooks(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, TaskTemplateFactory, T3, T4, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1, T2, T3, T4>(this CombinedResult<T1, T2, TaskTemplateFactory, T3, T4> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithContactHooks(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, TaskTemplateFactory, T4, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, TaskTemplateFactory, T4> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithContactHooks(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, TaskTemplateFactory, InnerTaskTemplateContactHooksFactory> WithContactHooks<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, TaskTemplateFactory> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.ContactHooks> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithContactHooks(combinedResult.T5, subFactoryAction).T2);
     public static CombinedResult<TaskTemplateFactory, T1, InnerTaskTemplateConstraintsFactory> WithConstraints<T1>(this CombinedResult<TaskTemplateFactory, T1> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.Constraints> subFactoryAction = null) => new (combinedResult, combinedResult, WithConstraints(combinedResult.T1, subFactoryAction).T2);
     public static CombinedResult<T1, TaskTemplateFactory, InnerTaskTemplateConstraintsFactory> WithConstraints<T1>(this CombinedResult<T1, TaskTemplateFactory> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.Constraints> subFactoryAction = null) => new (combinedResult, combinedResult, WithConstraints(combinedResult.T2, subFactoryAction).T2);
     public static CombinedResult<TaskTemplateFactory, T1, T2, InnerTaskTemplateConstraintsFactory> WithConstraints<T1, T2>(this CombinedResult<TaskTemplateFactory, T1, T2> combinedResult, Action<Humidifier.Connect.TaskTemplateTypes.Constraints> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithConstraints(combinedResult.T1, subFactoryAction).T2);

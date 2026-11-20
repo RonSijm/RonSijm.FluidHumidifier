@@ -15,6 +15,8 @@ public class ImageBuilderFactory(string resourceName = null, Action<Humidifier.A
 
     internal InnerImageBuilderDomainJoinInfoFactory DomainJoinInfoFactory { get; set; }
 
+    internal InnerImageBuilderAgentAccessConfigFactory AgentAccessConfigFactory { get; set; }
+
     protected override Humidifier.AppStream.ImageBuilder Create()
     {
         var imageBuilderResult = CreateImageBuilder();
@@ -40,6 +42,7 @@ public class ImageBuilderFactory(string resourceName = null, Action<Humidifier.A
         result.VpcConfig ??= VpcConfigFactory?.Build();
         result.RootVolumeConfig ??= RootVolumeConfigFactory?.Build();
         result.DomainJoinInfo ??= DomainJoinInfoFactory?.Build();
+        result.AgentAccessConfig ??= AgentAccessConfigFactory?.Build();
     }
 
 } // End Of Class
@@ -68,6 +71,12 @@ public static class ImageBuilderFactoryExtensions
     {
         parentFactory.DomainJoinInfoFactory = new InnerImageBuilderDomainJoinInfoFactory(subFactoryAction);
         return CombinedResultFactory.Create(parentFactory, parentFactory.DomainJoinInfoFactory);
+    }
+
+    public static CombinedResult<ImageBuilderFactory, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig(this ImageBuilderFactory parentFactory, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null)
+    {
+        parentFactory.AgentAccessConfigFactory = new InnerImageBuilderAgentAccessConfigFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.AgentAccessConfigFactory);
     }
 
     public static CombinedResult<ImageBuilderFactory, T1, InnerImageBuilderAccessEndpointFactory> WithAccessEndpoints<T1>(this CombinedResult<ImageBuilderFactory, T1> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AccessEndpoint> subFactoryAction = null) => new (combinedResult, combinedResult, WithAccessEndpoints(combinedResult.T1, subFactoryAction).T2);
@@ -126,4 +135,18 @@ public static class ImageBuilderFactoryExtensions
     public static CombinedResult<T1, T2, ImageBuilderFactory, T3, T4, InnerImageBuilderDomainJoinInfoFactory> WithDomainJoinInfo<T1, T2, T3, T4>(this CombinedResult<T1, T2, ImageBuilderFactory, T3, T4> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.DomainJoinInfo> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDomainJoinInfo(combinedResult.T3, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, ImageBuilderFactory, T4, InnerImageBuilderDomainJoinInfoFactory> WithDomainJoinInfo<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, ImageBuilderFactory, T4> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.DomainJoinInfo> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDomainJoinInfo(combinedResult.T4, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, T4, ImageBuilderFactory, InnerImageBuilderDomainJoinInfoFactory> WithDomainJoinInfo<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, ImageBuilderFactory> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.DomainJoinInfo> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDomainJoinInfo(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<ImageBuilderFactory, T1, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1>(this CombinedResult<ImageBuilderFactory, T1> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, ImageBuilderFactory, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1>(this CombinedResult<T1, ImageBuilderFactory> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<ImageBuilderFactory, T1, T2, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1, T2>(this CombinedResult<ImageBuilderFactory, T1, T2> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, ImageBuilderFactory, T2, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1, T2>(this CombinedResult<T1, ImageBuilderFactory, T2> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, ImageBuilderFactory, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1, T2>(this CombinedResult<T1, T2, ImageBuilderFactory> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<ImageBuilderFactory, T1, T2, T3, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1, T2, T3>(this CombinedResult<ImageBuilderFactory, T1, T2, T3> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, ImageBuilderFactory, T2, T3, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1, T2, T3>(this CombinedResult<T1, ImageBuilderFactory, T2, T3> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, ImageBuilderFactory, T3, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1, T2, T3>(this CombinedResult<T1, T2, ImageBuilderFactory, T3> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, ImageBuilderFactory, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1, T2, T3>(this CombinedResult<T1, T2, T3, ImageBuilderFactory> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<ImageBuilderFactory, T1, T2, T3, T4, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1, T2, T3, T4>(this CombinedResult<ImageBuilderFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, ImageBuilderFactory, T2, T3, T4, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1, T2, T3, T4>(this CombinedResult<T1, ImageBuilderFactory, T2, T3, T4> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, ImageBuilderFactory, T3, T4, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, ImageBuilderFactory, T3, T4> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, ImageBuilderFactory, T4, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, ImageBuilderFactory, T4> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, ImageBuilderFactory, InnerImageBuilderAgentAccessConfigFactory> WithAgentAccessConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, ImageBuilderFactory> combinedResult, Action<Humidifier.AppStream.ImageBuilderTypes.AgentAccessConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAgentAccessConfig(combinedResult.T5, subFactoryAction).T2);
 }

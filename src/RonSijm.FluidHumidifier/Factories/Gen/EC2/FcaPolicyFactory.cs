@@ -1,0 +1,106 @@
+// ReSharper disable InconsistentNaming
+// ReSharper disable UnusedMember.Global
+// ReSharper disable RedundantNameQualifier
+
+namespace RonSijm.FluidHumidifier.Factories.EC2;
+
+public class FcaPolicyFactory(string resourceName = null, Action<Humidifier.EC2.FcaPolicy> factoryAction = null) : ResourceFactory<Humidifier.EC2.FcaPolicy>(resourceName)
+{
+
+    internal InnerFcaPolicyPcxFcaPolicyDocumentFactory PcxFcaPolicyDocumentFactory { get; set; }
+
+    internal InnerFcaPolicyInstanceFcaPolicyDocumentFactory InstanceFcaPolicyDocumentFactory { get; set; }
+
+    internal InnerFcaPolicyNatFcaPolicyDocumentFactory NatFcaPolicyDocumentFactory { get; set; }
+
+    protected override Humidifier.EC2.FcaPolicy Create()
+    {
+        var fcaPolicyResult = CreateFcaPolicy();
+        factoryAction?.Invoke(fcaPolicyResult);
+
+        return fcaPolicyResult;
+    }
+
+    private Humidifier.EC2.FcaPolicy CreateFcaPolicy()
+    {
+        var fcaPolicyResult = new Humidifier.EC2.FcaPolicy
+        {
+            GivenName = InputResourceName,
+        };
+
+        return fcaPolicyResult;
+    }
+    public override void CreateChildren(Humidifier.EC2.FcaPolicy result)
+    {
+        base.CreateChildren(result);
+
+        result.PcxFcaPolicyDocument ??= PcxFcaPolicyDocumentFactory?.Build();
+        result.InstanceFcaPolicyDocument ??= InstanceFcaPolicyDocumentFactory?.Build();
+        result.NatFcaPolicyDocument ??= NatFcaPolicyDocumentFactory?.Build();
+    }
+
+} // End Of Class
+
+public static class FcaPolicyFactoryExtensions
+{
+    public static CombinedResult<FcaPolicyFactory, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument(this FcaPolicyFactory parentFactory, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null)
+    {
+        parentFactory.PcxFcaPolicyDocumentFactory = new InnerFcaPolicyPcxFcaPolicyDocumentFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.PcxFcaPolicyDocumentFactory);
+    }
+
+    public static CombinedResult<FcaPolicyFactory, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument(this FcaPolicyFactory parentFactory, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null)
+    {
+        parentFactory.InstanceFcaPolicyDocumentFactory = new InnerFcaPolicyInstanceFcaPolicyDocumentFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.InstanceFcaPolicyDocumentFactory);
+    }
+
+    public static CombinedResult<FcaPolicyFactory, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument(this FcaPolicyFactory parentFactory, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null)
+    {
+        parentFactory.NatFcaPolicyDocumentFactory = new InnerFcaPolicyNatFcaPolicyDocumentFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.NatFcaPolicyDocumentFactory);
+    }
+
+    public static CombinedResult<FcaPolicyFactory, T1, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1>(this CombinedResult<FcaPolicyFactory, T1> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FcaPolicyFactory, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1>(this CombinedResult<T1, FcaPolicyFactory> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<FcaPolicyFactory, T1, T2, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1, T2>(this CombinedResult<FcaPolicyFactory, T1, T2> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FcaPolicyFactory, T2, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1, T2>(this CombinedResult<T1, FcaPolicyFactory, T2> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FcaPolicyFactory, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1, T2>(this CombinedResult<T1, T2, FcaPolicyFactory> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<FcaPolicyFactory, T1, T2, T3, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1, T2, T3>(this CombinedResult<FcaPolicyFactory, T1, T2, T3> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FcaPolicyFactory, T2, T3, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1, T2, T3>(this CombinedResult<T1, FcaPolicyFactory, T2, T3> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FcaPolicyFactory, T3, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1, T2, T3>(this CombinedResult<T1, T2, FcaPolicyFactory, T3> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, FcaPolicyFactory, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1, T2, T3>(this CombinedResult<T1, T2, T3, FcaPolicyFactory> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<FcaPolicyFactory, T1, T2, T3, T4, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<FcaPolicyFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FcaPolicyFactory, T2, T3, T4, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<T1, FcaPolicyFactory, T2, T3, T4> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FcaPolicyFactory, T3, T4, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<T1, T2, FcaPolicyFactory, T3, T4> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, FcaPolicyFactory, T4, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, FcaPolicyFactory, T4> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, FcaPolicyFactory, InnerFcaPolicyPcxFcaPolicyDocumentFactory> WithPcxFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, FcaPolicyFactory> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.PcxFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithPcxFcaPolicyDocument(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<FcaPolicyFactory, T1, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1>(this CombinedResult<FcaPolicyFactory, T1> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FcaPolicyFactory, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1>(this CombinedResult<T1, FcaPolicyFactory> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<FcaPolicyFactory, T1, T2, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1, T2>(this CombinedResult<FcaPolicyFactory, T1, T2> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FcaPolicyFactory, T2, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1, T2>(this CombinedResult<T1, FcaPolicyFactory, T2> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FcaPolicyFactory, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1, T2>(this CombinedResult<T1, T2, FcaPolicyFactory> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<FcaPolicyFactory, T1, T2, T3, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1, T2, T3>(this CombinedResult<FcaPolicyFactory, T1, T2, T3> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FcaPolicyFactory, T2, T3, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1, T2, T3>(this CombinedResult<T1, FcaPolicyFactory, T2, T3> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FcaPolicyFactory, T3, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1, T2, T3>(this CombinedResult<T1, T2, FcaPolicyFactory, T3> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, FcaPolicyFactory, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1, T2, T3>(this CombinedResult<T1, T2, T3, FcaPolicyFactory> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<FcaPolicyFactory, T1, T2, T3, T4, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<FcaPolicyFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FcaPolicyFactory, T2, T3, T4, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<T1, FcaPolicyFactory, T2, T3, T4> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FcaPolicyFactory, T3, T4, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<T1, T2, FcaPolicyFactory, T3, T4> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, FcaPolicyFactory, T4, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, FcaPolicyFactory, T4> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, FcaPolicyFactory, InnerFcaPolicyInstanceFcaPolicyDocumentFactory> WithInstanceFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, FcaPolicyFactory> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.InstanceFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithInstanceFcaPolicyDocument(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<FcaPolicyFactory, T1, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1>(this CombinedResult<FcaPolicyFactory, T1> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FcaPolicyFactory, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1>(this CombinedResult<T1, FcaPolicyFactory> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<FcaPolicyFactory, T1, T2, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1, T2>(this CombinedResult<FcaPolicyFactory, T1, T2> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FcaPolicyFactory, T2, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1, T2>(this CombinedResult<T1, FcaPolicyFactory, T2> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FcaPolicyFactory, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1, T2>(this CombinedResult<T1, T2, FcaPolicyFactory> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<FcaPolicyFactory, T1, T2, T3, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1, T2, T3>(this CombinedResult<FcaPolicyFactory, T1, T2, T3> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FcaPolicyFactory, T2, T3, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1, T2, T3>(this CombinedResult<T1, FcaPolicyFactory, T2, T3> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FcaPolicyFactory, T3, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1, T2, T3>(this CombinedResult<T1, T2, FcaPolicyFactory, T3> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, FcaPolicyFactory, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1, T2, T3>(this CombinedResult<T1, T2, T3, FcaPolicyFactory> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<FcaPolicyFactory, T1, T2, T3, T4, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<FcaPolicyFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FcaPolicyFactory, T2, T3, T4, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<T1, FcaPolicyFactory, T2, T3, T4> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FcaPolicyFactory, T3, T4, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<T1, T2, FcaPolicyFactory, T3, T4> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, FcaPolicyFactory, T4, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, FcaPolicyFactory, T4> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, FcaPolicyFactory, InnerFcaPolicyNatFcaPolicyDocumentFactory> WithNatFcaPolicyDocument<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, FcaPolicyFactory> combinedResult, Action<Humidifier.EC2.FcaPolicyTypes.NatFcaPolicyDocument> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithNatFcaPolicyDocument(combinedResult.T5, subFactoryAction).T2);
+}

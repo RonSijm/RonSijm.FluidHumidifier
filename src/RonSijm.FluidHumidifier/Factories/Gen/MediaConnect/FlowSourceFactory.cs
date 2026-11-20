@@ -11,6 +11,8 @@ public class FlowSourceFactory(string resourceName = null, Action<Humidifier.Med
 
     internal InnerFlowSourceGatewayBridgeSourceFactory GatewayBridgeSourceFactory { get; set; }
 
+    internal InnerFlowSourceRtmpPushSettingsFactory RtmpPushSettingsFactory { get; set; }
+
     protected override Humidifier.MediaConnect.FlowSource Create()
     {
         var flowSourceResult = CreateFlowSource();
@@ -34,6 +36,7 @@ public class FlowSourceFactory(string resourceName = null, Action<Humidifier.Med
 
         result.Decryption ??= DecryptionFactory?.Build();
         result.GatewayBridgeSource ??= GatewayBridgeSourceFactory?.Build();
+        result.RtmpPushSettings ??= RtmpPushSettingsFactory?.Build();
     }
 
 } // End Of Class
@@ -50,6 +53,12 @@ public static class FlowSourceFactoryExtensions
     {
         parentFactory.GatewayBridgeSourceFactory = new InnerFlowSourceGatewayBridgeSourceFactory(subFactoryAction);
         return CombinedResultFactory.Create(parentFactory, parentFactory.GatewayBridgeSourceFactory);
+    }
+
+    public static CombinedResult<FlowSourceFactory, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings(this FlowSourceFactory parentFactory, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null)
+    {
+        parentFactory.RtmpPushSettingsFactory = new InnerFlowSourceRtmpPushSettingsFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.RtmpPushSettingsFactory);
     }
 
     public static CombinedResult<FlowSourceFactory, T1, InnerFlowSourceEncryptionFactory> WithDecryption<T1>(this CombinedResult<FlowSourceFactory, T1> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.Encryption> subFactoryAction = null) => new (combinedResult, combinedResult, WithDecryption(combinedResult.T1, subFactoryAction).T2);
@@ -80,4 +89,18 @@ public static class FlowSourceFactoryExtensions
     public static CombinedResult<T1, T2, FlowSourceFactory, T3, T4, InnerFlowSourceGatewayBridgeSourceFactory> WithGatewayBridgeSource<T1, T2, T3, T4>(this CombinedResult<T1, T2, FlowSourceFactory, T3, T4> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.GatewayBridgeSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithGatewayBridgeSource(combinedResult.T3, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, FlowSourceFactory, T4, InnerFlowSourceGatewayBridgeSourceFactory> WithGatewayBridgeSource<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, FlowSourceFactory, T4> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.GatewayBridgeSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithGatewayBridgeSource(combinedResult.T4, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, T4, FlowSourceFactory, InnerFlowSourceGatewayBridgeSourceFactory> WithGatewayBridgeSource<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, FlowSourceFactory> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.GatewayBridgeSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithGatewayBridgeSource(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<FlowSourceFactory, T1, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1>(this CombinedResult<FlowSourceFactory, T1> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FlowSourceFactory, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1>(this CombinedResult<T1, FlowSourceFactory> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<FlowSourceFactory, T1, T2, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1, T2>(this CombinedResult<FlowSourceFactory, T1, T2> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FlowSourceFactory, T2, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1, T2>(this CombinedResult<T1, FlowSourceFactory, T2> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FlowSourceFactory, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1, T2>(this CombinedResult<T1, T2, FlowSourceFactory> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<FlowSourceFactory, T1, T2, T3, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1, T2, T3>(this CombinedResult<FlowSourceFactory, T1, T2, T3> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FlowSourceFactory, T2, T3, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1, T2, T3>(this CombinedResult<T1, FlowSourceFactory, T2, T3> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FlowSourceFactory, T3, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1, T2, T3>(this CombinedResult<T1, T2, FlowSourceFactory, T3> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, FlowSourceFactory, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1, T2, T3>(this CombinedResult<T1, T2, T3, FlowSourceFactory> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<FlowSourceFactory, T1, T2, T3, T4, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1, T2, T3, T4>(this CombinedResult<FlowSourceFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FlowSourceFactory, T2, T3, T4, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1, T2, T3, T4>(this CombinedResult<T1, FlowSourceFactory, T2, T3, T4> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FlowSourceFactory, T3, T4, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1, T2, T3, T4>(this CombinedResult<T1, T2, FlowSourceFactory, T3, T4> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, FlowSourceFactory, T4, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, FlowSourceFactory, T4> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, FlowSourceFactory, InnerFlowSourceRtmpPushSettingsFactory> WithRtmpPushSettings<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, FlowSourceFactory> combinedResult, Action<Humidifier.MediaConnect.FlowSourceTypes.RtmpPushSettings> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithRtmpPushSettings(combinedResult.T5, subFactoryAction).T2);
 }

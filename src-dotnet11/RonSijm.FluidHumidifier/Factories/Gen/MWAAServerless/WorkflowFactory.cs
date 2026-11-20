@@ -13,6 +13,8 @@ public class WorkflowFactory(string resourceName = null, Action<Humidifier.MWAAS
 
     internal InnerWorkflowS3LocationFactory DefinitionS3LocationFactory { get; set; }
 
+    internal InnerWorkflowEnvironmentFactory EnvironmentFactory { get; set; }
+
     internal InnerWorkflowNetworkConfigurationFactory NetworkConfigurationFactory { get; set; }
 
     internal InnerWorkflowCodeFactory CodeFactory { get; set; }
@@ -41,6 +43,7 @@ public class WorkflowFactory(string resourceName = null, Action<Humidifier.MWAAS
         result.EncryptionConfiguration ??= EncryptionConfigurationFactory?.Build();
         result.LoggingConfiguration ??= LoggingConfigurationFactory?.Build();
         result.DefinitionS3Location ??= DefinitionS3LocationFactory?.Build();
+        result.Environment ??= EnvironmentFactory?.Build();
         result.NetworkConfiguration ??= NetworkConfigurationFactory?.Build();
         result.Code ??= CodeFactory?.Build();
     }
@@ -65,6 +68,12 @@ public static class WorkflowFactoryExtensions
     {
         parentFactory.DefinitionS3LocationFactory = new InnerWorkflowS3LocationFactory(subFactoryAction);
         return CombinedResultFactory.Create(parentFactory, parentFactory.DefinitionS3LocationFactory);
+    }
+
+    public static CombinedResult<WorkflowFactory, InnerWorkflowEnvironmentFactory> WithEnvironment(this WorkflowFactory parentFactory, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null)
+    {
+        parentFactory.EnvironmentFactory = new InnerWorkflowEnvironmentFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.EnvironmentFactory);
     }
 
     public static CombinedResult<WorkflowFactory, InnerWorkflowNetworkConfigurationFactory> WithNetworkConfiguration(this WorkflowFactory parentFactory, Action<Humidifier.MWAAServerless.WorkflowTypes.NetworkConfiguration> subFactoryAction = null)
@@ -121,6 +130,20 @@ public static class WorkflowFactoryExtensions
     public static CombinedResult<T1, T2, WorkflowFactory, T3, T4, InnerWorkflowS3LocationFactory> WithDefinitionS3Location<T1, T2, T3, T4>(this CombinedResult<T1, T2, WorkflowFactory, T3, T4> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.S3Location> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDefinitionS3Location(combinedResult.T3, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, WorkflowFactory, T4, InnerWorkflowS3LocationFactory> WithDefinitionS3Location<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, WorkflowFactory, T4> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.S3Location> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDefinitionS3Location(combinedResult.T4, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, T4, WorkflowFactory, InnerWorkflowS3LocationFactory> WithDefinitionS3Location<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, WorkflowFactory> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.S3Location> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDefinitionS3Location(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<WorkflowFactory, T1, InnerWorkflowEnvironmentFactory> WithEnvironment<T1>(this CombinedResult<WorkflowFactory, T1> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, WithEnvironment(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, WorkflowFactory, InnerWorkflowEnvironmentFactory> WithEnvironment<T1>(this CombinedResult<T1, WorkflowFactory> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, WithEnvironment(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<WorkflowFactory, T1, T2, InnerWorkflowEnvironmentFactory> WithEnvironment<T1, T2>(this CombinedResult<WorkflowFactory, T1, T2> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, WorkflowFactory, T2, InnerWorkflowEnvironmentFactory> WithEnvironment<T1, T2>(this CombinedResult<T1, WorkflowFactory, T2> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, WorkflowFactory, InnerWorkflowEnvironmentFactory> WithEnvironment<T1, T2>(this CombinedResult<T1, T2, WorkflowFactory> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<WorkflowFactory, T1, T2, T3, InnerWorkflowEnvironmentFactory> WithEnvironment<T1, T2, T3>(this CombinedResult<WorkflowFactory, T1, T2, T3> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, WorkflowFactory, T2, T3, InnerWorkflowEnvironmentFactory> WithEnvironment<T1, T2, T3>(this CombinedResult<T1, WorkflowFactory, T2, T3> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, WorkflowFactory, T3, InnerWorkflowEnvironmentFactory> WithEnvironment<T1, T2, T3>(this CombinedResult<T1, T2, WorkflowFactory, T3> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, WorkflowFactory, InnerWorkflowEnvironmentFactory> WithEnvironment<T1, T2, T3>(this CombinedResult<T1, T2, T3, WorkflowFactory> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<WorkflowFactory, T1, T2, T3, T4, InnerWorkflowEnvironmentFactory> WithEnvironment<T1, T2, T3, T4>(this CombinedResult<WorkflowFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, WorkflowFactory, T2, T3, T4, InnerWorkflowEnvironmentFactory> WithEnvironment<T1, T2, T3, T4>(this CombinedResult<T1, WorkflowFactory, T2, T3, T4> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, WorkflowFactory, T3, T4, InnerWorkflowEnvironmentFactory> WithEnvironment<T1, T2, T3, T4>(this CombinedResult<T1, T2, WorkflowFactory, T3, T4> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, WorkflowFactory, T4, InnerWorkflowEnvironmentFactory> WithEnvironment<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, WorkflowFactory, T4> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, WorkflowFactory, InnerWorkflowEnvironmentFactory> WithEnvironment<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, WorkflowFactory> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T5, subFactoryAction).T2);
     public static CombinedResult<WorkflowFactory, T1, InnerWorkflowNetworkConfigurationFactory> WithNetworkConfiguration<T1>(this CombinedResult<WorkflowFactory, T1> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.NetworkConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, WithNetworkConfiguration(combinedResult.T1, subFactoryAction).T2);
     public static CombinedResult<T1, WorkflowFactory, InnerWorkflowNetworkConfigurationFactory> WithNetworkConfiguration<T1>(this CombinedResult<T1, WorkflowFactory> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.NetworkConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, WithNetworkConfiguration(combinedResult.T2, subFactoryAction).T2);
     public static CombinedResult<WorkflowFactory, T1, T2, InnerWorkflowNetworkConfigurationFactory> WithNetworkConfiguration<T1, T2>(this CombinedResult<WorkflowFactory, T1, T2> combinedResult, Action<Humidifier.MWAAServerless.WorkflowTypes.NetworkConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithNetworkConfiguration(combinedResult.T1, subFactoryAction).T2);

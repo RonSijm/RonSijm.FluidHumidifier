@@ -13,6 +13,8 @@ public class ApplicationFactory(string resourceName = null, Action<Humidifier.Ap
 
     internal InnerApplicationApplicationConfigFactory ApplicationConfigFactory { get; set; }
 
+    internal InnerApplicationAuthConfigFactory AuthConfigFactory { get; set; }
+
     protected override Humidifier.AppIntegrations.Application Create()
     {
         var applicationResult = CreateApplication();
@@ -37,6 +39,7 @@ public class ApplicationFactory(string resourceName = null, Action<Humidifier.Ap
         result.ApplicationSourceConfig ??= ApplicationSourceConfigFactory?.Build();
         result.IframeConfig ??= IframeConfigFactory?.Build();
         result.ApplicationConfig ??= ApplicationConfigFactory?.Build();
+        result.AuthConfig ??= AuthConfigFactory?.Build();
     }
 
 } // End Of Class
@@ -59,6 +62,12 @@ public static class ApplicationFactoryExtensions
     {
         parentFactory.ApplicationConfigFactory = new InnerApplicationApplicationConfigFactory(subFactoryAction);
         return CombinedResultFactory.Create(parentFactory, parentFactory.ApplicationConfigFactory);
+    }
+
+    public static CombinedResult<ApplicationFactory, InnerApplicationAuthConfigFactory> WithAuthConfig(this ApplicationFactory parentFactory, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null)
+    {
+        parentFactory.AuthConfigFactory = new InnerApplicationAuthConfigFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.AuthConfigFactory);
     }
 
     public static CombinedResult<ApplicationFactory, T1, InnerApplicationApplicationSourceConfigFactory> WithApplicationSourceConfig<T1>(this CombinedResult<ApplicationFactory, T1> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.ApplicationSourceConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithApplicationSourceConfig(combinedResult.T1, subFactoryAction).T2);
@@ -103,4 +112,18 @@ public static class ApplicationFactoryExtensions
     public static CombinedResult<T1, T2, ApplicationFactory, T3, T4, InnerApplicationApplicationConfigFactory> WithApplicationConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, ApplicationFactory, T3, T4> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.ApplicationConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithApplicationConfig(combinedResult.T3, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, ApplicationFactory, T4, InnerApplicationApplicationConfigFactory> WithApplicationConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, ApplicationFactory, T4> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.ApplicationConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithApplicationConfig(combinedResult.T4, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, T4, ApplicationFactory, InnerApplicationApplicationConfigFactory> WithApplicationConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, ApplicationFactory> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.ApplicationConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithApplicationConfig(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<ApplicationFactory, T1, InnerApplicationAuthConfigFactory> WithAuthConfig<T1>(this CombinedResult<ApplicationFactory, T1> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithAuthConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, ApplicationFactory, InnerApplicationAuthConfigFactory> WithAuthConfig<T1>(this CombinedResult<T1, ApplicationFactory> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithAuthConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<ApplicationFactory, T1, T2, InnerApplicationAuthConfigFactory> WithAuthConfig<T1, T2>(this CombinedResult<ApplicationFactory, T1, T2> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAuthConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, ApplicationFactory, T2, InnerApplicationAuthConfigFactory> WithAuthConfig<T1, T2>(this CombinedResult<T1, ApplicationFactory, T2> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAuthConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, ApplicationFactory, InnerApplicationAuthConfigFactory> WithAuthConfig<T1, T2>(this CombinedResult<T1, T2, ApplicationFactory> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAuthConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<ApplicationFactory, T1, T2, T3, InnerApplicationAuthConfigFactory> WithAuthConfig<T1, T2, T3>(this CombinedResult<ApplicationFactory, T1, T2, T3> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAuthConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, ApplicationFactory, T2, T3, InnerApplicationAuthConfigFactory> WithAuthConfig<T1, T2, T3>(this CombinedResult<T1, ApplicationFactory, T2, T3> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAuthConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, ApplicationFactory, T3, InnerApplicationAuthConfigFactory> WithAuthConfig<T1, T2, T3>(this CombinedResult<T1, T2, ApplicationFactory, T3> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAuthConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, ApplicationFactory, InnerApplicationAuthConfigFactory> WithAuthConfig<T1, T2, T3>(this CombinedResult<T1, T2, T3, ApplicationFactory> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAuthConfig(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<ApplicationFactory, T1, T2, T3, T4, InnerApplicationAuthConfigFactory> WithAuthConfig<T1, T2, T3, T4>(this CombinedResult<ApplicationFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAuthConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, ApplicationFactory, T2, T3, T4, InnerApplicationAuthConfigFactory> WithAuthConfig<T1, T2, T3, T4>(this CombinedResult<T1, ApplicationFactory, T2, T3, T4> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAuthConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, ApplicationFactory, T3, T4, InnerApplicationAuthConfigFactory> WithAuthConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, ApplicationFactory, T3, T4> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAuthConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, ApplicationFactory, T4, InnerApplicationAuthConfigFactory> WithAuthConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, ApplicationFactory, T4> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAuthConfig(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, ApplicationFactory, InnerApplicationAuthConfigFactory> WithAuthConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, ApplicationFactory> combinedResult, Action<Humidifier.AppIntegrations.ApplicationTypes.AuthConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAuthConfig(combinedResult.T5, subFactoryAction).T2);
 }

@@ -21,6 +21,8 @@ public class FunctionFactory(string resourceName = null, Action<Humidifier.Lambd
 
     internal InnerFunctionSnapStartFactory SnapStartFactory { get; set; }
 
+    internal InnerFunctionAcceleratorConfigFactory AcceleratorConfigFactory { get; set; }
+
     internal InnerFunctionTenancyConfigFactory TenancyConfigFactory { get; set; }
 
     internal InnerFunctionImageConfigFactory ImageConfigFactory { get; set; }
@@ -34,6 +36,8 @@ public class FunctionFactory(string resourceName = null, Action<Humidifier.Lambd
     internal InnerFunctionLoggingConfigFactory LoggingConfigFactory { get; set; }
 
     internal InnerFunctionEnvironmentFactory EnvironmentFactory { get; set; }
+
+    internal InnerFunctionRuntimeConfigFactory RuntimeConfigFactory { get; set; }
 
     internal InnerFunctionEphemeralStorageFactory EphemeralStorageFactory { get; set; }
 
@@ -65,6 +69,7 @@ public class FunctionFactory(string resourceName = null, Action<Humidifier.Lambd
         result.RuntimeManagementConfig ??= RuntimeManagementConfigFactory?.Build();
         result.DurableConfig ??= DurableConfigFactory?.Build();
         result.SnapStart ??= SnapStartFactory?.Build();
+        result.AcceleratorConfig ??= AcceleratorConfigFactory?.Build();
         result.TenancyConfig ??= TenancyConfigFactory?.Build();
         result.ImageConfig ??= ImageConfigFactory?.Build();
         result.DeadLetterConfig ??= DeadLetterConfigFactory?.Build();
@@ -72,6 +77,7 @@ public class FunctionFactory(string resourceName = null, Action<Humidifier.Lambd
         result.Code ??= CodeFactory?.Build();
         result.LoggingConfig ??= LoggingConfigFactory?.Build();
         result.Environment ??= EnvironmentFactory?.Build();
+        result.RuntimeConfig ??= RuntimeConfigFactory?.Build();
         result.EphemeralStorage ??= EphemeralStorageFactory?.Build();
     }
 
@@ -121,6 +127,12 @@ public static class FunctionFactoryExtensions
         return CombinedResultFactory.Create(parentFactory, parentFactory.SnapStartFactory);
     }
 
+    public static CombinedResult<FunctionFactory, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig(this FunctionFactory parentFactory, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null)
+    {
+        parentFactory.AcceleratorConfigFactory = new InnerFunctionAcceleratorConfigFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.AcceleratorConfigFactory);
+    }
+
     public static CombinedResult<FunctionFactory, InnerFunctionTenancyConfigFactory> WithTenancyConfig(this FunctionFactory parentFactory, Action<Humidifier.Lambda.FunctionTypes.TenancyConfig> subFactoryAction = null)
     {
         parentFactory.TenancyConfigFactory = new InnerFunctionTenancyConfigFactory(subFactoryAction);
@@ -161,6 +173,12 @@ public static class FunctionFactoryExtensions
     {
         parentFactory.EnvironmentFactory = new InnerFunctionEnvironmentFactory(subFactoryAction);
         return CombinedResultFactory.Create(parentFactory, parentFactory.EnvironmentFactory);
+    }
+
+    public static CombinedResult<FunctionFactory, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig(this FunctionFactory parentFactory, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null)
+    {
+        parentFactory.RuntimeConfigFactory = new InnerFunctionRuntimeConfigFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.RuntimeConfigFactory);
     }
 
     public static CombinedResult<FunctionFactory, InnerFunctionEphemeralStorageFactory> WithEphemeralStorage(this FunctionFactory parentFactory, Action<Humidifier.Lambda.FunctionTypes.EphemeralStorage> subFactoryAction = null)
@@ -267,6 +285,20 @@ public static class FunctionFactoryExtensions
     public static CombinedResult<T1, T2, FunctionFactory, T3, T4, InnerFunctionSnapStartFactory> WithSnapStart<T1, T2, T3, T4>(this CombinedResult<T1, T2, FunctionFactory, T3, T4> combinedResult, Action<Humidifier.Lambda.FunctionTypes.SnapStart> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithSnapStart(combinedResult.T3, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, FunctionFactory, T4, InnerFunctionSnapStartFactory> WithSnapStart<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, FunctionFactory, T4> combinedResult, Action<Humidifier.Lambda.FunctionTypes.SnapStart> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithSnapStart(combinedResult.T4, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, T4, FunctionFactory, InnerFunctionSnapStartFactory> WithSnapStart<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, FunctionFactory> combinedResult, Action<Humidifier.Lambda.FunctionTypes.SnapStart> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithSnapStart(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<FunctionFactory, T1, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1>(this CombinedResult<FunctionFactory, T1> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FunctionFactory, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1>(this CombinedResult<T1, FunctionFactory> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<FunctionFactory, T1, T2, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1, T2>(this CombinedResult<FunctionFactory, T1, T2> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FunctionFactory, T2, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1, T2>(this CombinedResult<T1, FunctionFactory, T2> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FunctionFactory, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1, T2>(this CombinedResult<T1, T2, FunctionFactory> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<FunctionFactory, T1, T2, T3, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1, T2, T3>(this CombinedResult<FunctionFactory, T1, T2, T3> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FunctionFactory, T2, T3, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1, T2, T3>(this CombinedResult<T1, FunctionFactory, T2, T3> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FunctionFactory, T3, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1, T2, T3>(this CombinedResult<T1, T2, FunctionFactory, T3> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, FunctionFactory, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1, T2, T3>(this CombinedResult<T1, T2, T3, FunctionFactory> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<FunctionFactory, T1, T2, T3, T4, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1, T2, T3, T4>(this CombinedResult<FunctionFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FunctionFactory, T2, T3, T4, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1, T2, T3, T4>(this CombinedResult<T1, FunctionFactory, T2, T3, T4> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FunctionFactory, T3, T4, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, FunctionFactory, T3, T4> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, FunctionFactory, T4, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, FunctionFactory, T4> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, FunctionFactory, InnerFunctionAcceleratorConfigFactory> WithAcceleratorConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, FunctionFactory> combinedResult, Action<Humidifier.Lambda.FunctionTypes.AcceleratorConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAcceleratorConfig(combinedResult.T5, subFactoryAction).T2);
     public static CombinedResult<FunctionFactory, T1, InnerFunctionTenancyConfigFactory> WithTenancyConfig<T1>(this CombinedResult<FunctionFactory, T1> combinedResult, Action<Humidifier.Lambda.FunctionTypes.TenancyConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithTenancyConfig(combinedResult.T1, subFactoryAction).T2);
     public static CombinedResult<T1, FunctionFactory, InnerFunctionTenancyConfigFactory> WithTenancyConfig<T1>(this CombinedResult<T1, FunctionFactory> combinedResult, Action<Humidifier.Lambda.FunctionTypes.TenancyConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithTenancyConfig(combinedResult.T2, subFactoryAction).T2);
     public static CombinedResult<FunctionFactory, T1, T2, InnerFunctionTenancyConfigFactory> WithTenancyConfig<T1, T2>(this CombinedResult<FunctionFactory, T1, T2> combinedResult, Action<Humidifier.Lambda.FunctionTypes.TenancyConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithTenancyConfig(combinedResult.T1, subFactoryAction).T2);
@@ -365,6 +397,20 @@ public static class FunctionFactoryExtensions
     public static CombinedResult<T1, T2, FunctionFactory, T3, T4, InnerFunctionEnvironmentFactory> WithEnvironment<T1, T2, T3, T4>(this CombinedResult<T1, T2, FunctionFactory, T3, T4> combinedResult, Action<Humidifier.Lambda.FunctionTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T3, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, FunctionFactory, T4, InnerFunctionEnvironmentFactory> WithEnvironment<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, FunctionFactory, T4> combinedResult, Action<Humidifier.Lambda.FunctionTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T4, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, T4, FunctionFactory, InnerFunctionEnvironmentFactory> WithEnvironment<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, FunctionFactory> combinedResult, Action<Humidifier.Lambda.FunctionTypes.Environment> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithEnvironment(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<FunctionFactory, T1, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1>(this CombinedResult<FunctionFactory, T1> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FunctionFactory, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1>(this CombinedResult<T1, FunctionFactory> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<FunctionFactory, T1, T2, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1, T2>(this CombinedResult<FunctionFactory, T1, T2> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FunctionFactory, T2, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1, T2>(this CombinedResult<T1, FunctionFactory, T2> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FunctionFactory, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1, T2>(this CombinedResult<T1, T2, FunctionFactory> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<FunctionFactory, T1, T2, T3, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1, T2, T3>(this CombinedResult<FunctionFactory, T1, T2, T3> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FunctionFactory, T2, T3, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1, T2, T3>(this CombinedResult<T1, FunctionFactory, T2, T3> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FunctionFactory, T3, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1, T2, T3>(this CombinedResult<T1, T2, FunctionFactory, T3> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, FunctionFactory, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1, T2, T3>(this CombinedResult<T1, T2, T3, FunctionFactory> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<FunctionFactory, T1, T2, T3, T4, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1, T2, T3, T4>(this CombinedResult<FunctionFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, FunctionFactory, T2, T3, T4, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1, T2, T3, T4>(this CombinedResult<T1, FunctionFactory, T2, T3, T4> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, FunctionFactory, T3, T4, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, FunctionFactory, T3, T4> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, FunctionFactory, T4, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, FunctionFactory, T4> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, FunctionFactory, InnerFunctionRuntimeConfigFactory> WithRuntimeConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, FunctionFactory> combinedResult, Action<Humidifier.Lambda.FunctionTypes.RuntimeConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithRuntimeConfig(combinedResult.T5, subFactoryAction).T2);
     public static CombinedResult<FunctionFactory, T1, InnerFunctionEphemeralStorageFactory> WithEphemeralStorage<T1>(this CombinedResult<FunctionFactory, T1> combinedResult, Action<Humidifier.Lambda.FunctionTypes.EphemeralStorage> subFactoryAction = null) => new (combinedResult, combinedResult, WithEphemeralStorage(combinedResult.T1, subFactoryAction).T2);
     public static CombinedResult<T1, FunctionFactory, InnerFunctionEphemeralStorageFactory> WithEphemeralStorage<T1>(this CombinedResult<T1, FunctionFactory> combinedResult, Action<Humidifier.Lambda.FunctionTypes.EphemeralStorage> subFactoryAction = null) => new (combinedResult, combinedResult, WithEphemeralStorage(combinedResult.T2, subFactoryAction).T2);
     public static CombinedResult<FunctionFactory, T1, T2, InnerFunctionEphemeralStorageFactory> WithEphemeralStorage<T1, T2>(this CombinedResult<FunctionFactory, T1, T2> combinedResult, Action<Humidifier.Lambda.FunctionTypes.EphemeralStorage> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithEphemeralStorage(combinedResult.T1, subFactoryAction).T2);
