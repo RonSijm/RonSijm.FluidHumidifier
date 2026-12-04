@@ -9,6 +9,8 @@ public class RecordSetFactory(string resourceName = null, Action<Humidifier.Rout
 
     internal InnerRecordSetAliasTargetFactory AliasTargetFactory { get; set; }
 
+    internal InnerRecordSetAZAffinityFactory AZAffinityFactory { get; set; }
+
     internal InnerRecordSetCidrRoutingConfigFactory CidrRoutingConfigFactory { get; set; }
 
     internal InnerRecordSetGeoLocationFactory GeoLocationFactory { get; set; }
@@ -35,6 +37,7 @@ public class RecordSetFactory(string resourceName = null, Action<Humidifier.Rout
         base.CreateChildren(result);
 
         result.AliasTarget ??= AliasTargetFactory?.Build();
+        result.AZAffinity ??= AZAffinityFactory?.Build();
         result.CidrRoutingConfig ??= CidrRoutingConfigFactory?.Build();
         result.GeoLocation ??= GeoLocationFactory?.Build();
     }
@@ -47,6 +50,12 @@ public static class RecordSetFactoryExtensions
     {
         parentFactory.AliasTargetFactory = new InnerRecordSetAliasTargetFactory(subFactoryAction);
         return CombinedResultFactory.Create(parentFactory, parentFactory.AliasTargetFactory);
+    }
+
+    public static CombinedResult<RecordSetFactory, InnerRecordSetAZAffinityFactory> WithAZAffinity(this RecordSetFactory parentFactory, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null)
+    {
+        parentFactory.AZAffinityFactory = new InnerRecordSetAZAffinityFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.AZAffinityFactory);
     }
 
     public static CombinedResult<RecordSetFactory, InnerRecordSetCidrRoutingConfigFactory> WithCidrRoutingConfig(this RecordSetFactory parentFactory, Action<Humidifier.Route53.RecordSetTypes.CidrRoutingConfig> subFactoryAction = null)
@@ -75,6 +84,20 @@ public static class RecordSetFactoryExtensions
     public static CombinedResult<T1, T2, RecordSetFactory, T3, T4, InnerRecordSetAliasTargetFactory> WithAliasTarget<T1, T2, T3, T4>(this CombinedResult<T1, T2, RecordSetFactory, T3, T4> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AliasTarget> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAliasTarget(combinedResult.T3, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, RecordSetFactory, T4, InnerRecordSetAliasTargetFactory> WithAliasTarget<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, RecordSetFactory, T4> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AliasTarget> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAliasTarget(combinedResult.T4, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, T4, RecordSetFactory, InnerRecordSetAliasTargetFactory> WithAliasTarget<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, RecordSetFactory> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AliasTarget> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAliasTarget(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<RecordSetFactory, T1, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1>(this CombinedResult<RecordSetFactory, T1> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, WithAZAffinity(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, RecordSetFactory, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1>(this CombinedResult<T1, RecordSetFactory> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, WithAZAffinity(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<RecordSetFactory, T1, T2, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1, T2>(this CombinedResult<RecordSetFactory, T1, T2> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAZAffinity(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, RecordSetFactory, T2, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1, T2>(this CombinedResult<T1, RecordSetFactory, T2> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAZAffinity(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, RecordSetFactory, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1, T2>(this CombinedResult<T1, T2, RecordSetFactory> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAZAffinity(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<RecordSetFactory, T1, T2, T3, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1, T2, T3>(this CombinedResult<RecordSetFactory, T1, T2, T3> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAZAffinity(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, RecordSetFactory, T2, T3, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1, T2, T3>(this CombinedResult<T1, RecordSetFactory, T2, T3> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAZAffinity(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, RecordSetFactory, T3, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1, T2, T3>(this CombinedResult<T1, T2, RecordSetFactory, T3> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAZAffinity(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, RecordSetFactory, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1, T2, T3>(this CombinedResult<T1, T2, T3, RecordSetFactory> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAZAffinity(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<RecordSetFactory, T1, T2, T3, T4, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1, T2, T3, T4>(this CombinedResult<RecordSetFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAZAffinity(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, RecordSetFactory, T2, T3, T4, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1, T2, T3, T4>(this CombinedResult<T1, RecordSetFactory, T2, T3, T4> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAZAffinity(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, RecordSetFactory, T3, T4, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1, T2, T3, T4>(this CombinedResult<T1, T2, RecordSetFactory, T3, T4> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAZAffinity(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, RecordSetFactory, T4, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, RecordSetFactory, T4> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAZAffinity(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, RecordSetFactory, InnerRecordSetAZAffinityFactory> WithAZAffinity<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, RecordSetFactory> combinedResult, Action<Humidifier.Route53.RecordSetTypes.AZAffinity> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAZAffinity(combinedResult.T5, subFactoryAction).T2);
     public static CombinedResult<RecordSetFactory, T1, InnerRecordSetCidrRoutingConfigFactory> WithCidrRoutingConfig<T1>(this CombinedResult<RecordSetFactory, T1> combinedResult, Action<Humidifier.Route53.RecordSetTypes.CidrRoutingConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithCidrRoutingConfig(combinedResult.T1, subFactoryAction).T2);
     public static CombinedResult<T1, RecordSetFactory, InnerRecordSetCidrRoutingConfigFactory> WithCidrRoutingConfig<T1>(this CombinedResult<T1, RecordSetFactory> combinedResult, Action<Humidifier.Route53.RecordSetTypes.CidrRoutingConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithCidrRoutingConfig(combinedResult.T2, subFactoryAction).T2);
     public static CombinedResult<RecordSetFactory, T1, T2, InnerRecordSetCidrRoutingConfigFactory> WithCidrRoutingConfig<T1, T2>(this CombinedResult<RecordSetFactory, T1, T2> combinedResult, Action<Humidifier.Route53.RecordSetTypes.CidrRoutingConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithCidrRoutingConfig(combinedResult.T1, subFactoryAction).T2);

@@ -25,6 +25,8 @@ public class WebACLFactory(string resourceName = null, Action<Humidifier.WAFv2.W
 
     internal InnerWebACLApplicationConfigFactory ApplicationConfigFactory { get; set; }
 
+    internal InnerWebACLAnalyticsConfigFactory AnalyticsConfigFactory { get; set; }
+
     internal InnerWebACLCaptchaConfigFactory CaptchaConfigFactory { get; set; }
 
     protected override Humidifier.WAFv2.WebACL Create()
@@ -57,6 +59,7 @@ public class WebACLFactory(string resourceName = null, Action<Humidifier.WAFv2.W
         result.VisibilityConfig ??= VisibilityConfigFactory?.Build();
         result.DefaultAction ??= DefaultActionFactory?.Build();
         result.ApplicationConfig ??= ApplicationConfigFactory?.Build();
+        result.AnalyticsConfig ??= AnalyticsConfigFactory?.Build();
         result.CaptchaConfig ??= CaptchaConfigFactory?.Build();
     }
 
@@ -116,6 +119,12 @@ public static class WebACLFactoryExtensions
     {
         parentFactory.ApplicationConfigFactory = new InnerWebACLApplicationConfigFactory(subFactoryAction);
         return CombinedResultFactory.Create(parentFactory, parentFactory.ApplicationConfigFactory);
+    }
+
+    public static CombinedResult<WebACLFactory, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig(this WebACLFactory parentFactory, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null)
+    {
+        parentFactory.AnalyticsConfigFactory = new InnerWebACLAnalyticsConfigFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.AnalyticsConfigFactory);
     }
 
     public static CombinedResult<WebACLFactory, InnerWebACLCaptchaConfigFactory> WithCaptchaConfig(this WebACLFactory parentFactory, Action<Humidifier.WAFv2.WebACLTypes.CaptchaConfig> subFactoryAction = null)
@@ -250,6 +259,20 @@ public static class WebACLFactoryExtensions
     public static CombinedResult<T1, T2, WebACLFactory, T3, T4, InnerWebACLApplicationConfigFactory> WithApplicationConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, WebACLFactory, T3, T4> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.ApplicationConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithApplicationConfig(combinedResult.T3, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, WebACLFactory, T4, InnerWebACLApplicationConfigFactory> WithApplicationConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, WebACLFactory, T4> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.ApplicationConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithApplicationConfig(combinedResult.T4, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, T4, WebACLFactory, InnerWebACLApplicationConfigFactory> WithApplicationConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, WebACLFactory> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.ApplicationConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithApplicationConfig(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<WebACLFactory, T1, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1>(this CombinedResult<WebACLFactory, T1> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, WebACLFactory, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1>(this CombinedResult<T1, WebACLFactory> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<WebACLFactory, T1, T2, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1, T2>(this CombinedResult<WebACLFactory, T1, T2> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, WebACLFactory, T2, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1, T2>(this CombinedResult<T1, WebACLFactory, T2> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, WebACLFactory, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1, T2>(this CombinedResult<T1, T2, WebACLFactory> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<WebACLFactory, T1, T2, T3, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1, T2, T3>(this CombinedResult<WebACLFactory, T1, T2, T3> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, WebACLFactory, T2, T3, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1, T2, T3>(this CombinedResult<T1, WebACLFactory, T2, T3> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, WebACLFactory, T3, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1, T2, T3>(this CombinedResult<T1, T2, WebACLFactory, T3> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, WebACLFactory, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1, T2, T3>(this CombinedResult<T1, T2, T3, WebACLFactory> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<WebACLFactory, T1, T2, T3, T4, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1, T2, T3, T4>(this CombinedResult<WebACLFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, WebACLFactory, T2, T3, T4, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1, T2, T3, T4>(this CombinedResult<T1, WebACLFactory, T2, T3, T4> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, WebACLFactory, T3, T4, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, WebACLFactory, T3, T4> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, WebACLFactory, T4, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, WebACLFactory, T4> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, WebACLFactory, InnerWebACLAnalyticsConfigFactory> WithAnalyticsConfig<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, WebACLFactory> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAnalyticsConfig(combinedResult.T5, subFactoryAction).T2);
     public static CombinedResult<WebACLFactory, T1, InnerWebACLCaptchaConfigFactory> WithCaptchaConfig<T1>(this CombinedResult<WebACLFactory, T1> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.CaptchaConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithCaptchaConfig(combinedResult.T1, subFactoryAction).T2);
     public static CombinedResult<T1, WebACLFactory, InnerWebACLCaptchaConfigFactory> WithCaptchaConfig<T1>(this CombinedResult<T1, WebACLFactory> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.CaptchaConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithCaptchaConfig(combinedResult.T2, subFactoryAction).T2);
     public static CombinedResult<WebACLFactory, T1, T2, InnerWebACLCaptchaConfigFactory> WithCaptchaConfig<T1, T2>(this CombinedResult<WebACLFactory, T1, T2> combinedResult, Action<Humidifier.WAFv2.WebACLTypes.CaptchaConfig> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithCaptchaConfig(combinedResult.T1, subFactoryAction).T2);

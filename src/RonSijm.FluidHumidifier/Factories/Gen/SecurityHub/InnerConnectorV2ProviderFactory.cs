@@ -13,6 +13,8 @@ public class InnerConnectorV2ProviderFactory(Action<Humidifier.SecurityHub.Conne
 
     internal InnerConnectorV2JiraCloudProviderConfigurationFactory JiraCloudFactory { get; set; }
 
+    internal InnerConnectorV2GcpProviderConfigurationFactory GCPFactory { get; set; }
+
     protected override Humidifier.SecurityHub.ConnectorV2Types.Provider Create()
     {
         var providerResult = CreateProvider();
@@ -34,6 +36,7 @@ public class InnerConnectorV2ProviderFactory(Action<Humidifier.SecurityHub.Conne
         result.ServiceNow ??= ServiceNowFactory?.Build();
         result.Azure ??= AzureFactory?.Build();
         result.JiraCloud ??= JiraCloudFactory?.Build();
+        result.GCP ??= GCPFactory?.Build();
     }
 
 } // End Of Class
@@ -56,6 +59,12 @@ public static class InnerConnectorV2ProviderFactoryExtensions
     {
         parentFactory.JiraCloudFactory = new InnerConnectorV2JiraCloudProviderConfigurationFactory(subFactoryAction);
         return CombinedResultFactory.Create(parentFactory, parentFactory.JiraCloudFactory);
+    }
+
+    public static CombinedResult<InnerConnectorV2ProviderFactory, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP(this InnerConnectorV2ProviderFactory parentFactory, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null)
+    {
+        parentFactory.GCPFactory = new InnerConnectorV2GcpProviderConfigurationFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.GCPFactory);
     }
 
     public static CombinedResult<InnerConnectorV2ProviderFactory, T1, InnerConnectorV2ServiceNowProviderConfigurationFactory> WithServiceNow<T1>(this CombinedResult<InnerConnectorV2ProviderFactory, T1> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.ServiceNowProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, WithServiceNow(combinedResult.T1, subFactoryAction).T2);
@@ -100,4 +109,18 @@ public static class InnerConnectorV2ProviderFactoryExtensions
     public static CombinedResult<T1, T2, InnerConnectorV2ProviderFactory, T3, T4, InnerConnectorV2JiraCloudProviderConfigurationFactory> WithJiraCloud<T1, T2, T3, T4>(this CombinedResult<T1, T2, InnerConnectorV2ProviderFactory, T3, T4> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.JiraCloudProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithJiraCloud(combinedResult.T3, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, InnerConnectorV2ProviderFactory, T4, InnerConnectorV2JiraCloudProviderConfigurationFactory> WithJiraCloud<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, InnerConnectorV2ProviderFactory, T4> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.JiraCloudProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithJiraCloud(combinedResult.T4, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, T4, InnerConnectorV2ProviderFactory, InnerConnectorV2JiraCloudProviderConfigurationFactory> WithJiraCloud<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, InnerConnectorV2ProviderFactory> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.JiraCloudProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithJiraCloud(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorV2ProviderFactory, T1, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1>(this CombinedResult<InnerConnectorV2ProviderFactory, T1> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, WithGCP(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorV2ProviderFactory, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1>(this CombinedResult<T1, InnerConnectorV2ProviderFactory> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, WithGCP(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorV2ProviderFactory, T1, T2, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1, T2>(this CombinedResult<InnerConnectorV2ProviderFactory, T1, T2> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithGCP(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorV2ProviderFactory, T2, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1, T2>(this CombinedResult<T1, InnerConnectorV2ProviderFactory, T2> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithGCP(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorV2ProviderFactory, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1, T2>(this CombinedResult<T1, T2, InnerConnectorV2ProviderFactory> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithGCP(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorV2ProviderFactory, T1, T2, T3, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1, T2, T3>(this CombinedResult<InnerConnectorV2ProviderFactory, T1, T2, T3> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithGCP(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorV2ProviderFactory, T2, T3, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1, T2, T3>(this CombinedResult<T1, InnerConnectorV2ProviderFactory, T2, T3> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithGCP(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorV2ProviderFactory, T3, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1, T2, T3>(this CombinedResult<T1, T2, InnerConnectorV2ProviderFactory, T3> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithGCP(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, InnerConnectorV2ProviderFactory, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1, T2, T3>(this CombinedResult<T1, T2, T3, InnerConnectorV2ProviderFactory> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithGCP(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorV2ProviderFactory, T1, T2, T3, T4, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1, T2, T3, T4>(this CombinedResult<InnerConnectorV2ProviderFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithGCP(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorV2ProviderFactory, T2, T3, T4, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1, T2, T3, T4>(this CombinedResult<T1, InnerConnectorV2ProviderFactory, T2, T3, T4> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithGCP(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorV2ProviderFactory, T3, T4, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1, T2, T3, T4>(this CombinedResult<T1, T2, InnerConnectorV2ProviderFactory, T3, T4> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithGCP(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, InnerConnectorV2ProviderFactory, T4, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, InnerConnectorV2ProviderFactory, T4> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithGCP(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, InnerConnectorV2ProviderFactory, InnerConnectorV2GcpProviderConfigurationFactory> WithGCP<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, InnerConnectorV2ProviderFactory> combinedResult, Action<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithGCP(combinedResult.T5, subFactoryAction).T2);
 }
