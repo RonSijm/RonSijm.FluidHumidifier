@@ -13,6 +13,8 @@ public class TargetGroupFactory(string resourceName = null, Action<Humidifier.El
 
     internal InnerTargetGroupMatcherFactory MatcherFactory { get; set; }
 
+    internal InnerTargetGroupQuicCidEncryptionFactory QuicCidEncryptionFactory { get; set; }
+
     protected override Humidifier.ElasticLoadBalancingV2.TargetGroup Create()
     {
         var targetGroupResult = CreateTargetGroup();
@@ -37,6 +39,7 @@ public class TargetGroupFactory(string resourceName = null, Action<Humidifier.El
         result.Targets = TargetsFactories.Any() ? TargetsFactories.Select(x => x.Build()).ToList() : null;
         result.TargetGroupAttributes = TargetGroupAttributesFactories.Any() ? TargetGroupAttributesFactories.Select(x => x.Build()).ToList() : null;
         result.Matcher ??= MatcherFactory?.Build();
+        result.QuicCidEncryption ??= QuicCidEncryptionFactory?.Build();
     }
 
 } // End Of Class
@@ -59,6 +62,12 @@ public static class TargetGroupFactoryExtensions
     {
         parentFactory.MatcherFactory = new InnerTargetGroupMatcherFactory(subFactoryAction);
         return CombinedResultFactory.Create(parentFactory, parentFactory.MatcherFactory);
+    }
+
+    public static CombinedResult<TargetGroupFactory, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption(this TargetGroupFactory parentFactory, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null)
+    {
+        parentFactory.QuicCidEncryptionFactory = new InnerTargetGroupQuicCidEncryptionFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.QuicCidEncryptionFactory);
     }
 
     public static CombinedResult<TargetGroupFactory, T1, InnerTargetGroupTargetDescriptionFactory> WithTargets<T1>(this CombinedResult<TargetGroupFactory, T1> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.TargetDescription> subFactoryAction = null) => new (combinedResult, combinedResult, WithTargets(combinedResult.T1, subFactoryAction).T2);
@@ -103,4 +112,18 @@ public static class TargetGroupFactoryExtensions
     public static CombinedResult<T1, T2, TargetGroupFactory, T3, T4, InnerTargetGroupMatcherFactory> WithMatcher<T1, T2, T3, T4>(this CombinedResult<T1, T2, TargetGroupFactory, T3, T4> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.Matcher> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithMatcher(combinedResult.T3, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, TargetGroupFactory, T4, InnerTargetGroupMatcherFactory> WithMatcher<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, TargetGroupFactory, T4> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.Matcher> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithMatcher(combinedResult.T4, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, T4, TargetGroupFactory, InnerTargetGroupMatcherFactory> WithMatcher<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, TargetGroupFactory> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.Matcher> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithMatcher(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<TargetGroupFactory, T1, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1>(this CombinedResult<TargetGroupFactory, T1> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, TargetGroupFactory, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1>(this CombinedResult<T1, TargetGroupFactory> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<TargetGroupFactory, T1, T2, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1, T2>(this CombinedResult<TargetGroupFactory, T1, T2> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, TargetGroupFactory, T2, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1, T2>(this CombinedResult<T1, TargetGroupFactory, T2> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, TargetGroupFactory, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1, T2>(this CombinedResult<T1, T2, TargetGroupFactory> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<TargetGroupFactory, T1, T2, T3, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1, T2, T3>(this CombinedResult<TargetGroupFactory, T1, T2, T3> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, TargetGroupFactory, T2, T3, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1, T2, T3>(this CombinedResult<T1, TargetGroupFactory, T2, T3> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, TargetGroupFactory, T3, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1, T2, T3>(this CombinedResult<T1, T2, TargetGroupFactory, T3> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, TargetGroupFactory, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1, T2, T3>(this CombinedResult<T1, T2, T3, TargetGroupFactory> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<TargetGroupFactory, T1, T2, T3, T4, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1, T2, T3, T4>(this CombinedResult<TargetGroupFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, TargetGroupFactory, T2, T3, T4, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1, T2, T3, T4>(this CombinedResult<T1, TargetGroupFactory, T2, T3, T4> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, TargetGroupFactory, T3, T4, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1, T2, T3, T4>(this CombinedResult<T1, T2, TargetGroupFactory, T3, T4> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, TargetGroupFactory, T4, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, TargetGroupFactory, T4> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, TargetGroupFactory, InnerTargetGroupQuicCidEncryptionFactory> WithQuicCidEncryption<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, TargetGroupFactory> combinedResult, Action<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithQuicCidEncryption(combinedResult.T5, subFactoryAction).T2);
 }

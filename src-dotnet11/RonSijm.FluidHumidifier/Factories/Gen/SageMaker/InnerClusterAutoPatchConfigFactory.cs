@@ -7,6 +7,8 @@ namespace RonSijm.FluidHumidifier.Factories.SageMaker;
 public class InnerClusterAutoPatchConfigFactory(Action<Humidifier.SageMaker.ClusterTypes.AutoPatchConfig> factoryAction = null) : SubResourceFactory<Humidifier.SageMaker.ClusterTypes.AutoPatchConfig>
 {
 
+    internal InnerClusterDrainPolicyFactory DrainPolicyFactory { get; set; }
+
     internal InnerClusterPatchScheduleFactory PatchScheduleFactory { get; set; }
 
     internal InnerClusterDeploymentConfigFactory DeploymentConfigFactory { get; set; }
@@ -29,6 +31,7 @@ public class InnerClusterAutoPatchConfigFactory(Action<Humidifier.SageMaker.Clus
     {
         base.CreateChildren(result);
 
+        result.DrainPolicy ??= DrainPolicyFactory?.Build();
         result.PatchSchedule ??= PatchScheduleFactory?.Build();
         result.DeploymentConfig ??= DeploymentConfigFactory?.Build();
     }
@@ -37,6 +40,12 @@ public class InnerClusterAutoPatchConfigFactory(Action<Humidifier.SageMaker.Clus
 
 public static class InnerClusterAutoPatchConfigFactoryExtensions
 {
+    public static CombinedResult<InnerClusterAutoPatchConfigFactory, InnerClusterDrainPolicyFactory> WithDrainPolicy(this InnerClusterAutoPatchConfigFactory parentFactory, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null)
+    {
+        parentFactory.DrainPolicyFactory = new InnerClusterDrainPolicyFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.DrainPolicyFactory);
+    }
+
     public static CombinedResult<InnerClusterAutoPatchConfigFactory, InnerClusterPatchScheduleFactory> WithPatchSchedule(this InnerClusterAutoPatchConfigFactory parentFactory, Action<Humidifier.SageMaker.ClusterTypes.PatchSchedule> subFactoryAction = null)
     {
         parentFactory.PatchScheduleFactory = new InnerClusterPatchScheduleFactory(subFactoryAction);
@@ -49,6 +58,20 @@ public static class InnerClusterAutoPatchConfigFactoryExtensions
         return CombinedResultFactory.Create(parentFactory, parentFactory.DeploymentConfigFactory);
     }
 
+    public static CombinedResult<InnerClusterAutoPatchConfigFactory, T1, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1>(this CombinedResult<InnerClusterAutoPatchConfigFactory, T1> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, WithDrainPolicy(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerClusterAutoPatchConfigFactory, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1>(this CombinedResult<T1, InnerClusterAutoPatchConfigFactory> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, WithDrainPolicy(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<InnerClusterAutoPatchConfigFactory, T1, T2, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1, T2>(this CombinedResult<InnerClusterAutoPatchConfigFactory, T1, T2> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithDrainPolicy(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerClusterAutoPatchConfigFactory, T2, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1, T2>(this CombinedResult<T1, InnerClusterAutoPatchConfigFactory, T2> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithDrainPolicy(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerClusterAutoPatchConfigFactory, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1, T2>(this CombinedResult<T1, T2, InnerClusterAutoPatchConfigFactory> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithDrainPolicy(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<InnerClusterAutoPatchConfigFactory, T1, T2, T3, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1, T2, T3>(this CombinedResult<InnerClusterAutoPatchConfigFactory, T1, T2, T3> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithDrainPolicy(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerClusterAutoPatchConfigFactory, T2, T3, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1, T2, T3>(this CombinedResult<T1, InnerClusterAutoPatchConfigFactory, T2, T3> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithDrainPolicy(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerClusterAutoPatchConfigFactory, T3, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1, T2, T3>(this CombinedResult<T1, T2, InnerClusterAutoPatchConfigFactory, T3> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithDrainPolicy(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, InnerClusterAutoPatchConfigFactory, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1, T2, T3>(this CombinedResult<T1, T2, T3, InnerClusterAutoPatchConfigFactory> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithDrainPolicy(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<InnerClusterAutoPatchConfigFactory, T1, T2, T3, T4, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1, T2, T3, T4>(this CombinedResult<InnerClusterAutoPatchConfigFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDrainPolicy(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerClusterAutoPatchConfigFactory, T2, T3, T4, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1, T2, T3, T4>(this CombinedResult<T1, InnerClusterAutoPatchConfigFactory, T2, T3, T4> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDrainPolicy(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerClusterAutoPatchConfigFactory, T3, T4, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1, T2, T3, T4>(this CombinedResult<T1, T2, InnerClusterAutoPatchConfigFactory, T3, T4> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDrainPolicy(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, InnerClusterAutoPatchConfigFactory, T4, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, InnerClusterAutoPatchConfigFactory, T4> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDrainPolicy(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, InnerClusterAutoPatchConfigFactory, InnerClusterDrainPolicyFactory> WithDrainPolicy<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, InnerClusterAutoPatchConfigFactory> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.DrainPolicy> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDrainPolicy(combinedResult.T5, subFactoryAction).T2);
     public static CombinedResult<InnerClusterAutoPatchConfigFactory, T1, InnerClusterPatchScheduleFactory> WithPatchSchedule<T1>(this CombinedResult<InnerClusterAutoPatchConfigFactory, T1> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.PatchSchedule> subFactoryAction = null) => new (combinedResult, combinedResult, WithPatchSchedule(combinedResult.T1, subFactoryAction).T2);
     public static CombinedResult<T1, InnerClusterAutoPatchConfigFactory, InnerClusterPatchScheduleFactory> WithPatchSchedule<T1>(this CombinedResult<T1, InnerClusterAutoPatchConfigFactory> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.PatchSchedule> subFactoryAction = null) => new (combinedResult, combinedResult, WithPatchSchedule(combinedResult.T2, subFactoryAction).T2);
     public static CombinedResult<InnerClusterAutoPatchConfigFactory, T1, T2, InnerClusterPatchScheduleFactory> WithPatchSchedule<T1, T2>(this CombinedResult<InnerClusterAutoPatchConfigFactory, T1, T2> combinedResult, Action<Humidifier.SageMaker.ClusterTypes.PatchSchedule> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithPatchSchedule(combinedResult.T1, subFactoryAction).T2);

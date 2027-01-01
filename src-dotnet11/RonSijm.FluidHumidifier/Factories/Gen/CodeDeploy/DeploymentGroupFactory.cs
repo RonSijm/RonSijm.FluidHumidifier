@@ -33,6 +33,8 @@ public class DeploymentGroupFactory(string resourceName = null, Action<Humidifie
 
     internal InnerDeploymentGroupLoadBalancerInfoFactory LoadBalancerInfoFactory { get; set; }
 
+    internal InnerDeploymentGroupDeploymentQueueFactory DeploymentQueueFactory { get; set; }
+
     protected override Humidifier.CodeDeploy.DeploymentGroup Create()
     {
         var deploymentGroupResult = CreateDeploymentGroup();
@@ -67,6 +69,7 @@ public class DeploymentGroupFactory(string resourceName = null, Action<Humidifie
         result.Ec2DeploymentOptions ??= Ec2DeploymentOptionsFactory?.Build();
         result.AutoRollbackConfiguration ??= AutoRollbackConfigurationFactory?.Build();
         result.LoadBalancerInfo ??= LoadBalancerInfoFactory?.Build();
+        result.DeploymentQueue ??= DeploymentQueueFactory?.Build();
     }
 
 } // End Of Class
@@ -149,6 +152,12 @@ public static class DeploymentGroupFactoryExtensions
     {
         parentFactory.LoadBalancerInfoFactory = new InnerDeploymentGroupLoadBalancerInfoFactory(subFactoryAction);
         return CombinedResultFactory.Create(parentFactory, parentFactory.LoadBalancerInfoFactory);
+    }
+
+    public static CombinedResult<DeploymentGroupFactory, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue(this DeploymentGroupFactory parentFactory, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null)
+    {
+        parentFactory.DeploymentQueueFactory = new InnerDeploymentGroupDeploymentQueueFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.DeploymentQueueFactory);
     }
 
     public static CombinedResult<DeploymentGroupFactory, T1, InnerDeploymentGroupTriggerConfigFactory> WithTriggerConfigurations<T1>(this CombinedResult<DeploymentGroupFactory, T1> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.TriggerConfig> subFactoryAction = null) => new (combinedResult, combinedResult, WithTriggerConfigurations(combinedResult.T1, subFactoryAction).T2);
@@ -333,4 +342,18 @@ public static class DeploymentGroupFactoryExtensions
     public static CombinedResult<T1, T2, DeploymentGroupFactory, T3, T4, InnerDeploymentGroupLoadBalancerInfoFactory> WithLoadBalancerInfo<T1, T2, T3, T4>(this CombinedResult<T1, T2, DeploymentGroupFactory, T3, T4> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.LoadBalancerInfo> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithLoadBalancerInfo(combinedResult.T3, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, DeploymentGroupFactory, T4, InnerDeploymentGroupLoadBalancerInfoFactory> WithLoadBalancerInfo<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, DeploymentGroupFactory, T4> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.LoadBalancerInfo> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithLoadBalancerInfo(combinedResult.T4, subFactoryAction).T2);
     public static CombinedResult<T1, T2, T3, T4, DeploymentGroupFactory, InnerDeploymentGroupLoadBalancerInfoFactory> WithLoadBalancerInfo<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, DeploymentGroupFactory> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.LoadBalancerInfo> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithLoadBalancerInfo(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<DeploymentGroupFactory, T1, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1>(this CombinedResult<DeploymentGroupFactory, T1> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, DeploymentGroupFactory, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1>(this CombinedResult<T1, DeploymentGroupFactory> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<DeploymentGroupFactory, T1, T2, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1, T2>(this CombinedResult<DeploymentGroupFactory, T1, T2> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, DeploymentGroupFactory, T2, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1, T2>(this CombinedResult<T1, DeploymentGroupFactory, T2> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, DeploymentGroupFactory, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1, T2>(this CombinedResult<T1, T2, DeploymentGroupFactory> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<DeploymentGroupFactory, T1, T2, T3, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1, T2, T3>(this CombinedResult<DeploymentGroupFactory, T1, T2, T3> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, DeploymentGroupFactory, T2, T3, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1, T2, T3>(this CombinedResult<T1, DeploymentGroupFactory, T2, T3> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, DeploymentGroupFactory, T3, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1, T2, T3>(this CombinedResult<T1, T2, DeploymentGroupFactory, T3> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, DeploymentGroupFactory, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1, T2, T3>(this CombinedResult<T1, T2, T3, DeploymentGroupFactory> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<DeploymentGroupFactory, T1, T2, T3, T4, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1, T2, T3, T4>(this CombinedResult<DeploymentGroupFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, DeploymentGroupFactory, T2, T3, T4, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1, T2, T3, T4>(this CombinedResult<T1, DeploymentGroupFactory, T2, T3, T4> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, DeploymentGroupFactory, T3, T4, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1, T2, T3, T4>(this CombinedResult<T1, T2, DeploymentGroupFactory, T3, T4> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, DeploymentGroupFactory, T4, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, DeploymentGroupFactory, T4> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, DeploymentGroupFactory, InnerDeploymentGroupDeploymentQueueFactory> WithDeploymentQueue<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, DeploymentGroupFactory> combinedResult, Action<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithDeploymentQueue(combinedResult.T5, subFactoryAction).T2);
 }

@@ -471,6 +471,8 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
 
     private List<MGN.ConnectorFactory> MGNConnectorFactories { get; set; } = [];
 
+    private List<ObservabilityAdmin.ConnectorFactory> ObservabilityAdminConnectorFactories { get; set; } = [];
+
     private List<PCAConnectorAD.ConnectorFactory> PCAConnectorADConnectorFactories { get; set; } = [];
 
     private List<PCAConnectorSCEP.ConnectorFactory> PCAConnectorSCEPConnectorFactories { get; set; } = [];
@@ -635,12 +637,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
 
     private List<ApplicationSignals.ServiceLevelObjectiveFactory> ServiceLevelObjectiveFactories { get; set; } = [];
 
-    private List<Artifact.ComplianceInquiryFactory> ComplianceInquiryFactories { get; set; } = [];
-
-    private List<Artifact.ReportFactory> ArtifactReportFactories { get; set; } = [];
-
-    private List<CodeBuild.ReportFactory> CodeBuildReportFactories { get; set; } = [];
-
     private List<Athena.CapacityReservationFactory> AthenaCapacityReservationFactories { get; set; } = [];
 
     private List<EC2.CapacityReservationFactory> EC2CapacityReservationFactories { get; set; } = [];
@@ -672,8 +668,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     private List<Athena.WorkGroupFactory> WorkGroupFactories { get; set; } = [];
 
     private List<AuditManager.AssessmentFactory> AssessmentFactories { get; set; } = [];
-
-    private List<AuditManager.AssessmentFrameworkFactory> AssessmentFrameworkFactories { get; set; } = [];
 
     private List<AutoScaling.AutoScalingGroupFactory> AutoScalingGroupFactories { get; set; } = [];
 
@@ -768,6 +762,14 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     private List<Backup.RestoreTestingSelectionFactory> RestoreTestingSelectionFactories { get; set; } = [];
 
     private List<Backup.TieringConfigurationFactory> TieringConfigurationFactories { get; set; } = [];
+
+    private List<BackupExternal.ApplianceFactory> ApplianceFactories { get; set; } = [];
+
+    private List<BackupExternal.ApplianceNodeFactory> ApplianceNodeFactories { get; set; } = [];
+
+    private List<BackupExternal.ResourceProviderFactory> ResourceProviderFactories { get; set; } = [];
+
+    private List<BackupExternal.ResourceTargetFactory> ResourceTargetFactories { get; set; } = [];
 
     private List<BackupGateway.GatewayFactory> BackupGatewayGatewayFactories { get; set; } = [];
 
@@ -902,8 +904,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     private List<BedrockAgentCore.ConsentPortalFactory> ConsentPortalFactories { get; set; } = [];
 
     private List<BedrockAgentCore.DatasetFactory> BedrockAgentCoreDatasetFactories { get; set; } = [];
-
-    private List<CognitoSync.DatasetFactory> CognitoSyncDatasetFactories { get; set; } = [];
 
     private List<DataBrew.DatasetFactory> DataBrewDatasetFactories { get; set; } = [];
 
@@ -1067,6 +1067,8 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
 
     private List<Cassandra.StreamFactory> CassandraStreamFactories { get; set; } = [];
 
+    private List<DSQL.StreamFactory> DSQLStreamFactories { get; set; } = [];
+
     private List<DynamoDB.StreamFactory> DynamoDBStreamFactories { get; set; } = [];
 
     private List<IoT.StreamFactory> IoTStreamFactories { get; set; } = [];
@@ -1213,6 +1215,8 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
 
     private List<CloudFormation.TypeActivationFactory> TypeActivationFactories { get; set; } = [];
 
+    private List<CloudFormation.TypePolicyFactory> TypePolicyFactories { get; set; } = [];
+
     private List<CloudFormation.WaitConditionFactory> WaitConditionFactories { get; set; } = [];
 
     private List<CloudFormation.WaitConditionHandleFactory> WaitConditionHandleFactories { get; set; } = [];
@@ -1303,6 +1307,8 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
 
     private List<CloudHSMV2.BackupFactory> CloudHSMV2BackupFactories { get; set; } = [];
 
+    private List<DynamoDB.BackupFactory> DynamoDBBackupFactories { get; set; } = [];
+
     private List<FSx.BackupFactory> FSxBackupFactories { get; set; } = [];
 
     private List<CloudTrail.EventDataStoreFactory> EventDataStoreFactories { get; set; } = [];
@@ -1382,6 +1388,8 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     private List<GameLift.BuildFactory> GameLiftBuildFactories { get; set; } = [];
 
     private List<CodeBuild.BuildBatchFactory> BuildBatchFactories { get; set; } = [];
+
+    private List<CodeBuild.ReportFactory> ReportFactories { get; set; } = [];
 
     private List<CodeBuild.ReportGroupFactory> ReportGroupFactories { get; set; } = [];
 
@@ -1533,9 +1541,15 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
 
     private List<Connect.AgentStatusFactory> AgentStatusFactories { get; set; } = [];
 
+    private List<Connect.AnalyticsDashboardFactory> AnalyticsDashboardFactories { get; set; } = [];
+
+    private List<Connect.AnalyticsWidgetFactory> AnalyticsWidgetFactories { get; set; } = [];
+
     private List<Connect.ApprovedOriginFactory> ApprovedOriginFactories { get; set; } = [];
 
     private List<Connect.ContactFlowFactory> ContactFlowFactories { get; set; } = [];
+
+    private List<Connect.ContactFlowAliasFactory> ContactFlowAliasFactories { get; set; } = [];
 
     private List<Connect.ContactFlowModuleFactory> ContactFlowModuleFactories { get; set; } = [];
 
@@ -1648,6 +1662,10 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     private List<Personalize.CampaignFactory> PersonalizeCampaignFactories { get; set; } = [];
 
     private List<Pinpoint.CampaignFactory> PinpointCampaignFactories { get; set; } = [];
+
+    private List<ConnectCampaignsV2.InstanceIntegrationFactory> InstanceIntegrationFactories { get; set; } = [];
+
+    private List<ConnectCampaignsV2.InstanceOnboardingFactory> InstanceOnboardingFactories { get; set; } = [];
 
     private List<ControlCatalog.CommonControlFactory> CommonControlFactories { get; set; } = [];
 
@@ -2130,8 +2148,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     private List<EC2.RouteServerPropagationFactory> RouteServerPropagationFactories { get; set; } = [];
 
     private List<EC2.RouteTableFactory> RouteTableFactories { get; set; } = [];
-
-    private List<EC2.SecondaryNetworkFactory> SecondaryNetworkFactories { get; set; } = [];
 
     private List<EC2.SecurityGroupFactory> EC2SecurityGroupFactories { get; set; } = [];
 
@@ -2749,6 +2765,10 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
 
     private List<IAM.VirtualMFADeviceFactory> VirtualMFADeviceFactories { get; set; } = [];
 
+    private List<IAM.WorkloadIdentityProviderFactory> WorkloadIdentityProviderFactories { get; set; } = [];
+
+    private List<IAM.WorkloadIdentityTemplateFactory> WorkloadIdentityTemplateFactories { get; set; } = [];
+
     private List<IVS.AdConfigurationFactory> AdConfigurationFactories { get; set; } = [];
 
     private List<IVS.CompositionFactory> CompositionFactories { get; set; } = [];
@@ -2997,6 +3017,10 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
 
     private List<Lambda.EventSourceMappingFactory> EventSourceMappingFactories { get; set; } = [];
 
+    private List<Lambda.LayerFactory> LambdaLayerFactories { get; set; } = [];
+
+    private List<OpsWorks.LayerFactory> OpsWorksLayerFactories { get; set; } = [];
+
     private List<Lambda.LayerVersionFactory> LayerVersionFactories { get; set; } = [];
 
     private List<Lambda.LayerVersionPermissionFactory> LayerVersionPermissionFactories { get; set; } = [];
@@ -3036,8 +3060,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     private List<LicenseManager.ReportGeneratorFactory> ReportGeneratorFactories { get; set; } = [];
 
     private List<LicenseManagerLinuxSubscriptions.SubscriptionProviderFactory> SubscriptionProviderFactories { get; set; } = [];
-
-    private List<LicenseManagerUserSubscriptions.LicenseServerEndpointFactory> LicenseServerEndpointFactories { get; set; } = [];
 
     private List<Lightsail.BucketFactory> LightsailBucketFactories { get; set; } = [];
 
@@ -3359,6 +3381,10 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
 
     private List<NovaAct.WorkflowRunFactory> WorkflowRunFactories { get; set; } = [];
 
+    private List<ODB.AutonomousDatabaseFactory> AutonomousDatabaseFactories { get; set; } = [];
+
+    private List<ODB.AutonomousDatabaseBackupFactory> AutonomousDatabaseBackupFactories { get; set; } = [];
+
     private List<ODB.CloudAutonomousVmClusterFactory> CloudAutonomousVmClusterFactories { get; set; } = [];
 
     private List<ODB.CloudExadataInfrastructureFactory> CloudExadataInfrastructureFactories { get; set; } = [];
@@ -3428,8 +3454,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     private List<OpenSearchService.ReplicationPeerFactory> ReplicationPeerFactories { get; set; } = [];
 
     private List<OpsWorks.ElasticLoadBalancerAttachmentFactory> ElasticLoadBalancerAttachmentFactories { get; set; } = [];
-
-    private List<OpsWorks.LayerFactory> LayerFactories { get; set; } = [];
 
     private List<Organizations.OrganizationFactory> OrganizationFactories { get; set; } = [];
 
@@ -3671,9 +3695,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
 
     private List<ResilienceHub.ResiliencyPolicyFactory> ResiliencyPolicyFactories { get; set; } = [];
 
+    private List<ResilienceHubV2.ScoringConfigurationFactory> ScoringConfigurationFactories { get; set; } = [];
+
     private List<ResilienceHubV2.ServiceFunctionFactory> ServiceFunctionFactories { get; set; } = [];
 
     private List<ResilienceHubV2.SystemFactory> SystemFactories { get; set; } = [];
+
+    private List<ResilienceHubV2.TestTemplateFactory> TestTemplateFactories { get; set; } = [];
 
     private List<ResilienceHubV2.UserJourneyFactory> UserJourneyFactories { get; set; } = [];
 
@@ -4000,8 +4028,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     private List<SageMaker.ModelQualityJobDefinitionFactory> ModelQualityJobDefinitionFactories { get; set; } = [];
 
     private List<SageMaker.MonitoringScheduleFactory> MonitoringScheduleFactories { get; set; } = [];
-
-    private List<SageMaker.MonitoringScheduleAlertFactory> MonitoringScheduleAlertFactories { get; set; } = [];
 
     private List<SageMaker.NotebookInstanceFactory> NotebookInstanceFactories { get; set; } = [];
 
@@ -5972,6 +5998,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public ObservabilityAdmin.ConnectorFactory WithObservabilityAdminConnector(string resourceName = null, Action<Humidifier.ObservabilityAdmin.Connector> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new ObservabilityAdmin.ConnectorFactory(resourceName, resourceFactoryAction));
+        ObservabilityAdminConnectorFactories.Add(factory);
+        return factory;
+    }
+
     public PCAConnectorAD.ConnectorFactory WithPCAConnectorADConnector(string resourceName = null, Action<Humidifier.PCAConnectorAD.Connector> resourceFactoryAction = null)
     {
         var factory = this.CreateSubFactory(() => new PCAConnectorAD.ConnectorFactory(resourceName, resourceFactoryAction));
@@ -6546,27 +6579,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
-    public Artifact.ComplianceInquiryFactory WithComplianceInquiry(string resourceName = null, Action<Humidifier.Artifact.ComplianceInquiry> resourceFactoryAction = null)
-    {
-        var factory = this.CreateSubFactory(() => new Artifact.ComplianceInquiryFactory(resourceName, resourceFactoryAction));
-        ComplianceInquiryFactories.Add(factory);
-        return factory;
-    }
-
-    public Artifact.ReportFactory WithArtifactReport(string resourceName = null, Action<Humidifier.Artifact.Report> resourceFactoryAction = null)
-    {
-        var factory = this.CreateSubFactory(() => new Artifact.ReportFactory(resourceName, resourceFactoryAction));
-        ArtifactReportFactories.Add(factory);
-        return factory;
-    }
-
-    public CodeBuild.ReportFactory WithCodeBuildReport(string resourceName = null, Action<Humidifier.CodeBuild.Report> resourceFactoryAction = null)
-    {
-        var factory = this.CreateSubFactory(() => new CodeBuild.ReportFactory(resourceName, resourceFactoryAction));
-        CodeBuildReportFactories.Add(factory);
-        return factory;
-    }
-
     public Athena.CapacityReservationFactory WithAthenaCapacityReservation(string resourceName = null, Action<Humidifier.Athena.CapacityReservation> resourceFactoryAction = null)
     {
         var factory = this.CreateSubFactory(() => new Athena.CapacityReservationFactory(resourceName, resourceFactoryAction));
@@ -6676,13 +6688,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new AuditManager.AssessmentFactory(resourceName, resourceFactoryAction));
         AssessmentFactories.Add(factory);
-        return factory;
-    }
-
-    public AuditManager.AssessmentFrameworkFactory WithAssessmentFramework(string resourceName = null, Action<Humidifier.AuditManager.AssessmentFramework> resourceFactoryAction = null)
-    {
-        var factory = this.CreateSubFactory(() => new AuditManager.AssessmentFrameworkFactory(resourceName, resourceFactoryAction));
-        AssessmentFrameworkFactories.Add(factory);
         return factory;
     }
 
@@ -7012,6 +7017,34 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new Backup.TieringConfigurationFactory(resourceName, resourceFactoryAction));
         TieringConfigurationFactories.Add(factory);
+        return factory;
+    }
+
+    public BackupExternal.ApplianceFactory WithAppliance(string resourceName = null, Action<Humidifier.BackupExternal.Appliance> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new BackupExternal.ApplianceFactory(resourceName, resourceFactoryAction));
+        ApplianceFactories.Add(factory);
+        return factory;
+    }
+
+    public BackupExternal.ApplianceNodeFactory WithApplianceNode(string resourceName = null, Action<Humidifier.BackupExternal.ApplianceNode> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new BackupExternal.ApplianceNodeFactory(resourceName, resourceFactoryAction));
+        ApplianceNodeFactories.Add(factory);
+        return factory;
+    }
+
+    public BackupExternal.ResourceProviderFactory WithResourceProvider(string resourceName = null, Action<Humidifier.BackupExternal.ResourceProvider> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new BackupExternal.ResourceProviderFactory(resourceName, resourceFactoryAction));
+        ResourceProviderFactories.Add(factory);
+        return factory;
+    }
+
+    public BackupExternal.ResourceTargetFactory WithResourceTarget(string resourceName = null, Action<Humidifier.BackupExternal.ResourceTarget> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new BackupExternal.ResourceTargetFactory(resourceName, resourceFactoryAction));
+        ResourceTargetFactories.Add(factory);
         return factory;
     }
 
@@ -7481,13 +7514,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new BedrockAgentCore.DatasetFactory(resourceName, resourceFactoryAction));
         BedrockAgentCoreDatasetFactories.Add(factory);
-        return factory;
-    }
-
-    public CognitoSync.DatasetFactory WithCognitoSyncDataset(string resourceName = null, Action<Humidifier.CognitoSync.Dataset> resourceFactoryAction = null)
-    {
-        var factory = this.CreateSubFactory(() => new CognitoSync.DatasetFactory(resourceName, resourceFactoryAction));
-        CognitoSyncDatasetFactories.Add(factory);
         return factory;
     }
 
@@ -8058,6 +8084,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public DSQL.StreamFactory WithDSQLStream(string resourceName = null, Action<Humidifier.DSQL.Stream> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new DSQL.StreamFactory(resourceName, resourceFactoryAction));
+        DSQLStreamFactories.Add(factory);
+        return factory;
+    }
+
     public DynamoDB.StreamFactory WithDynamoDBStream(string resourceName = null, Action<Humidifier.DynamoDB.Stream> resourceFactoryAction = null)
     {
         var factory = this.CreateSubFactory(() => new DynamoDB.StreamFactory(resourceName, resourceFactoryAction));
@@ -8569,6 +8602,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public CloudFormation.TypePolicyFactory WithTypePolicy(string resourceName = null, Action<Humidifier.CloudFormation.TypePolicy> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new CloudFormation.TypePolicyFactory(resourceName, resourceFactoryAction));
+        TypePolicyFactories.Add(factory);
+        return factory;
+    }
+
     public CloudFormation.WaitConditionFactory WithWaitCondition(string resourceName = null, Action<Humidifier.CloudFormation.WaitCondition> resourceFactoryAction = null)
     {
         var factory = this.CreateSubFactory(() => new CloudFormation.WaitConditionFactory(resourceName, resourceFactoryAction));
@@ -8884,6 +8924,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public DynamoDB.BackupFactory WithDynamoDBBackup(string resourceName = null, Action<Humidifier.DynamoDB.Backup> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new DynamoDB.BackupFactory(resourceName, resourceFactoryAction));
+        DynamoDBBackupFactories.Add(factory);
+        return factory;
+    }
+
     public FSx.BackupFactory WithFSxBackup(string resourceName = null, Action<Humidifier.FSx.Backup> resourceFactoryAction = null)
     {
         var factory = this.CreateSubFactory(() => new FSx.BackupFactory(resourceName, resourceFactoryAction));
@@ -9161,6 +9208,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new CodeBuild.BuildBatchFactory(resourceName, resourceFactoryAction));
         BuildBatchFactories.Add(factory);
+        return factory;
+    }
+
+    public CodeBuild.ReportFactory WithReport(string resourceName = null, Action<Humidifier.CodeBuild.Report> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new CodeBuild.ReportFactory(resourceName, resourceFactoryAction));
+        ReportFactories.Add(factory);
         return factory;
     }
 
@@ -9689,6 +9743,20 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public Connect.AnalyticsDashboardFactory WithAnalyticsDashboard(string resourceName = null, Action<Humidifier.Connect.AnalyticsDashboard> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new Connect.AnalyticsDashboardFactory(resourceName, resourceFactoryAction));
+        AnalyticsDashboardFactories.Add(factory);
+        return factory;
+    }
+
+    public Connect.AnalyticsWidgetFactory WithAnalyticsWidget(string resourceName = null, Action<Humidifier.Connect.AnalyticsWidget> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new Connect.AnalyticsWidgetFactory(resourceName, resourceFactoryAction));
+        AnalyticsWidgetFactories.Add(factory);
+        return factory;
+    }
+
     public Connect.ApprovedOriginFactory WithApprovedOrigin(string resourceName = null, Action<Humidifier.Connect.ApprovedOrigin> resourceFactoryAction = null)
     {
         var factory = this.CreateSubFactory(() => new Connect.ApprovedOriginFactory(resourceName, resourceFactoryAction));
@@ -9700,6 +9768,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new Connect.ContactFlowFactory(resourceName, resourceFactoryAction));
         ContactFlowFactories.Add(factory);
+        return factory;
+    }
+
+    public Connect.ContactFlowAliasFactory WithContactFlowAlias(string resourceName = null, Action<Humidifier.Connect.ContactFlowAlias> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new Connect.ContactFlowAliasFactory(resourceName, resourceFactoryAction));
+        ContactFlowAliasFactories.Add(factory);
         return factory;
     }
 
@@ -10092,6 +10167,20 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new Pinpoint.CampaignFactory(resourceName, resourceFactoryAction));
         PinpointCampaignFactories.Add(factory);
+        return factory;
+    }
+
+    public ConnectCampaignsV2.InstanceIntegrationFactory WithInstanceIntegration(string resourceName = null, Action<Humidifier.ConnectCampaignsV2.InstanceIntegration> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new ConnectCampaignsV2.InstanceIntegrationFactory(resourceName, resourceFactoryAction));
+        InstanceIntegrationFactories.Add(factory);
+        return factory;
+    }
+
+    public ConnectCampaignsV2.InstanceOnboardingFactory WithInstanceOnboarding(string resourceName = null, Action<Humidifier.ConnectCampaignsV2.InstanceOnboarding> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new ConnectCampaignsV2.InstanceOnboardingFactory(resourceName, resourceFactoryAction));
+        InstanceOnboardingFactories.Add(factory);
         return factory;
     }
 
@@ -11779,13 +11868,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new EC2.RouteTableFactory(resourceName, resourceFactoryAction));
         RouteTableFactories.Add(factory);
-        return factory;
-    }
-
-    public EC2.SecondaryNetworkFactory WithSecondaryNetwork(string resourceName = null, Action<Humidifier.EC2.SecondaryNetwork> resourceFactoryAction = null)
-    {
-        var factory = this.CreateSubFactory(() => new EC2.SecondaryNetworkFactory(resourceName, resourceFactoryAction));
-        SecondaryNetworkFactories.Add(factory);
         return factory;
     }
 
@@ -13945,6 +14027,20 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public IAM.WorkloadIdentityProviderFactory WithWorkloadIdentityProvider(string resourceName = null, Action<Humidifier.IAM.WorkloadIdentityProvider> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new IAM.WorkloadIdentityProviderFactory(resourceName, resourceFactoryAction));
+        WorkloadIdentityProviderFactories.Add(factory);
+        return factory;
+    }
+
+    public IAM.WorkloadIdentityTemplateFactory WithWorkloadIdentityTemplate(string resourceName = null, Action<Humidifier.IAM.WorkloadIdentityTemplate> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new IAM.WorkloadIdentityTemplateFactory(resourceName, resourceFactoryAction));
+        WorkloadIdentityTemplateFactories.Add(factory);
+        return factory;
+    }
+
     public IVS.AdConfigurationFactory WithAdConfiguration(string resourceName = null, Action<Humidifier.IVS.AdConfiguration> resourceFactoryAction = null)
     {
         var factory = this.CreateSubFactory(() => new IVS.AdConfigurationFactory(resourceName, resourceFactoryAction));
@@ -14813,6 +14909,20 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public Lambda.LayerFactory WithLambdaLayer(string resourceName = null, Action<Humidifier.Lambda.Layer> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new Lambda.LayerFactory(resourceName, resourceFactoryAction));
+        LambdaLayerFactories.Add(factory);
+        return factory;
+    }
+
+    public OpsWorks.LayerFactory WithOpsWorksLayer(string resourceName = null, Action<Humidifier.OpsWorks.Layer> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new OpsWorks.LayerFactory(resourceName, resourceFactoryAction));
+        OpsWorksLayerFactories.Add(factory);
+        return factory;
+    }
+
     public Lambda.LayerVersionFactory WithLayerVersion(string resourceName = null, Action<Humidifier.Lambda.LayerVersion> resourceFactoryAction = null)
     {
         var factory = this.CreateSubFactory(() => new Lambda.LayerVersionFactory(resourceName, resourceFactoryAction));
@@ -14950,13 +15060,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new LicenseManagerLinuxSubscriptions.SubscriptionProviderFactory(resourceName, resourceFactoryAction));
         SubscriptionProviderFactories.Add(factory);
-        return factory;
-    }
-
-    public LicenseManagerUserSubscriptions.LicenseServerEndpointFactory WithLicenseServerEndpoint(string resourceName = null, Action<Humidifier.LicenseManagerUserSubscriptions.LicenseServerEndpoint> resourceFactoryAction = null)
-    {
-        var factory = this.CreateSubFactory(() => new LicenseManagerUserSubscriptions.LicenseServerEndpointFactory(resourceName, resourceFactoryAction));
-        LicenseServerEndpointFactories.Add(factory);
         return factory;
     }
 
@@ -16080,6 +16183,20 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public ODB.AutonomousDatabaseFactory WithAutonomousDatabase(string resourceName = null, Action<Humidifier.ODB.AutonomousDatabase> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new ODB.AutonomousDatabaseFactory(resourceName, resourceFactoryAction));
+        AutonomousDatabaseFactories.Add(factory);
+        return factory;
+    }
+
+    public ODB.AutonomousDatabaseBackupFactory WithAutonomousDatabaseBackup(string resourceName = null, Action<Humidifier.ODB.AutonomousDatabaseBackup> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new ODB.AutonomousDatabaseBackupFactory(resourceName, resourceFactoryAction));
+        AutonomousDatabaseBackupFactories.Add(factory);
+        return factory;
+    }
+
     public ODB.CloudAutonomousVmClusterFactory WithCloudAutonomousVmCluster(string resourceName = null, Action<Humidifier.ODB.CloudAutonomousVmCluster> resourceFactoryAction = null)
     {
         var factory = this.CreateSubFactory(() => new ODB.CloudAutonomousVmClusterFactory(resourceName, resourceFactoryAction));
@@ -16322,13 +16439,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new OpsWorks.ElasticLoadBalancerAttachmentFactory(resourceName, resourceFactoryAction));
         ElasticLoadBalancerAttachmentFactories.Add(factory);
-        return factory;
-    }
-
-    public OpsWorks.LayerFactory WithLayer(string resourceName = null, Action<Humidifier.OpsWorks.Layer> resourceFactoryAction = null)
-    {
-        var factory = this.CreateSubFactory(() => new OpsWorks.LayerFactory(resourceName, resourceFactoryAction));
-        LayerFactories.Add(factory);
         return factory;
     }
 
@@ -17172,6 +17282,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public ResilienceHubV2.ScoringConfigurationFactory WithScoringConfiguration(string resourceName = null, Action<Humidifier.ResilienceHubV2.ScoringConfiguration> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new ResilienceHubV2.ScoringConfigurationFactory(resourceName, resourceFactoryAction));
+        ScoringConfigurationFactories.Add(factory);
+        return factory;
+    }
+
     public ResilienceHubV2.ServiceFunctionFactory WithServiceFunction(string resourceName = null, Action<Humidifier.ResilienceHubV2.ServiceFunction> resourceFactoryAction = null)
     {
         var factory = this.CreateSubFactory(() => new ResilienceHubV2.ServiceFunctionFactory(resourceName, resourceFactoryAction));
@@ -17183,6 +17300,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new ResilienceHubV2.SystemFactory(resourceName, resourceFactoryAction));
         SystemFactories.Add(factory);
+        return factory;
+    }
+
+    public ResilienceHubV2.TestTemplateFactory WithTestTemplate(string resourceName = null, Action<Humidifier.ResilienceHubV2.TestTemplate> resourceFactoryAction = null)
+    {
+        var factory = this.CreateSubFactory(() => new ResilienceHubV2.TestTemplateFactory(resourceName, resourceFactoryAction));
+        TestTemplateFactories.Add(factory);
         return factory;
     }
 
@@ -18324,13 +18448,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new SageMaker.MonitoringScheduleFactory(resourceName, resourceFactoryAction));
         MonitoringScheduleFactories.Add(factory);
-        return factory;
-    }
-
-    public SageMaker.MonitoringScheduleAlertFactory WithMonitoringScheduleAlert(string resourceName = null, Action<Humidifier.SageMaker.MonitoringScheduleAlert> resourceFactoryAction = null)
-    {
-        var factory = this.CreateSubFactory(() => new SageMaker.MonitoringScheduleAlertFactory(resourceName, resourceFactoryAction));
-        MonitoringScheduleAlertFactories.Add(factory);
         return factory;
     }
 
@@ -21197,6 +21314,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public ObservabilityAdmin.ConnectorFactory WithObservabilityAdminConnector(Action<Humidifier.ObservabilityAdmin.Connector> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new ObservabilityAdmin.ConnectorFactory(resourceName, resourceFactoryAction));
+        ObservabilityAdminConnectorFactories.Add(factory);
+        return factory;
+    }
+
     public PCAConnectorAD.ConnectorFactory WithPCAConnectorADConnector(Action<Humidifier.PCAConnectorAD.Connector> resourceFactoryAction = null, string resourceName = null)
     {
         var factory = this.CreateSubFactory(() => new PCAConnectorAD.ConnectorFactory(resourceName, resourceFactoryAction));
@@ -21771,27 +21895,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
-    public Artifact.ComplianceInquiryFactory WithComplianceInquiry(Action<Humidifier.Artifact.ComplianceInquiry> resourceFactoryAction = null, string resourceName = null)
-    {
-        var factory = this.CreateSubFactory(() => new Artifact.ComplianceInquiryFactory(resourceName, resourceFactoryAction));
-        ComplianceInquiryFactories.Add(factory);
-        return factory;
-    }
-
-    public Artifact.ReportFactory WithArtifactReport(Action<Humidifier.Artifact.Report> resourceFactoryAction = null, string resourceName = null)
-    {
-        var factory = this.CreateSubFactory(() => new Artifact.ReportFactory(resourceName, resourceFactoryAction));
-        ArtifactReportFactories.Add(factory);
-        return factory;
-    }
-
-    public CodeBuild.ReportFactory WithCodeBuildReport(Action<Humidifier.CodeBuild.Report> resourceFactoryAction = null, string resourceName = null)
-    {
-        var factory = this.CreateSubFactory(() => new CodeBuild.ReportFactory(resourceName, resourceFactoryAction));
-        CodeBuildReportFactories.Add(factory);
-        return factory;
-    }
-
     public Athena.CapacityReservationFactory WithAthenaCapacityReservation(Action<Humidifier.Athena.CapacityReservation> resourceFactoryAction = null, string resourceName = null)
     {
         var factory = this.CreateSubFactory(() => new Athena.CapacityReservationFactory(resourceName, resourceFactoryAction));
@@ -21901,13 +22004,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new AuditManager.AssessmentFactory(resourceName, resourceFactoryAction));
         AssessmentFactories.Add(factory);
-        return factory;
-    }
-
-    public AuditManager.AssessmentFrameworkFactory WithAssessmentFramework(Action<Humidifier.AuditManager.AssessmentFramework> resourceFactoryAction = null, string resourceName = null)
-    {
-        var factory = this.CreateSubFactory(() => new AuditManager.AssessmentFrameworkFactory(resourceName, resourceFactoryAction));
-        AssessmentFrameworkFactories.Add(factory);
         return factory;
     }
 
@@ -22237,6 +22333,34 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new Backup.TieringConfigurationFactory(resourceName, resourceFactoryAction));
         TieringConfigurationFactories.Add(factory);
+        return factory;
+    }
+
+    public BackupExternal.ApplianceFactory WithAppliance(Action<Humidifier.BackupExternal.Appliance> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new BackupExternal.ApplianceFactory(resourceName, resourceFactoryAction));
+        ApplianceFactories.Add(factory);
+        return factory;
+    }
+
+    public BackupExternal.ApplianceNodeFactory WithApplianceNode(Action<Humidifier.BackupExternal.ApplianceNode> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new BackupExternal.ApplianceNodeFactory(resourceName, resourceFactoryAction));
+        ApplianceNodeFactories.Add(factory);
+        return factory;
+    }
+
+    public BackupExternal.ResourceProviderFactory WithResourceProvider(Action<Humidifier.BackupExternal.ResourceProvider> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new BackupExternal.ResourceProviderFactory(resourceName, resourceFactoryAction));
+        ResourceProviderFactories.Add(factory);
+        return factory;
+    }
+
+    public BackupExternal.ResourceTargetFactory WithResourceTarget(Action<Humidifier.BackupExternal.ResourceTarget> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new BackupExternal.ResourceTargetFactory(resourceName, resourceFactoryAction));
+        ResourceTargetFactories.Add(factory);
         return factory;
     }
 
@@ -22706,13 +22830,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new BedrockAgentCore.DatasetFactory(resourceName, resourceFactoryAction));
         BedrockAgentCoreDatasetFactories.Add(factory);
-        return factory;
-    }
-
-    public CognitoSync.DatasetFactory WithCognitoSyncDataset(Action<Humidifier.CognitoSync.Dataset> resourceFactoryAction = null, string resourceName = null)
-    {
-        var factory = this.CreateSubFactory(() => new CognitoSync.DatasetFactory(resourceName, resourceFactoryAction));
-        CognitoSyncDatasetFactories.Add(factory);
         return factory;
     }
 
@@ -23283,6 +23400,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public DSQL.StreamFactory WithDSQLStream(Action<Humidifier.DSQL.Stream> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new DSQL.StreamFactory(resourceName, resourceFactoryAction));
+        DSQLStreamFactories.Add(factory);
+        return factory;
+    }
+
     public DynamoDB.StreamFactory WithDynamoDBStream(Action<Humidifier.DynamoDB.Stream> resourceFactoryAction = null, string resourceName = null)
     {
         var factory = this.CreateSubFactory(() => new DynamoDB.StreamFactory(resourceName, resourceFactoryAction));
@@ -23794,6 +23918,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public CloudFormation.TypePolicyFactory WithTypePolicy(Action<Humidifier.CloudFormation.TypePolicy> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new CloudFormation.TypePolicyFactory(resourceName, resourceFactoryAction));
+        TypePolicyFactories.Add(factory);
+        return factory;
+    }
+
     public CloudFormation.WaitConditionFactory WithWaitCondition(Action<Humidifier.CloudFormation.WaitCondition> resourceFactoryAction = null, string resourceName = null)
     {
         var factory = this.CreateSubFactory(() => new CloudFormation.WaitConditionFactory(resourceName, resourceFactoryAction));
@@ -24109,6 +24240,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public DynamoDB.BackupFactory WithDynamoDBBackup(Action<Humidifier.DynamoDB.Backup> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new DynamoDB.BackupFactory(resourceName, resourceFactoryAction));
+        DynamoDBBackupFactories.Add(factory);
+        return factory;
+    }
+
     public FSx.BackupFactory WithFSxBackup(Action<Humidifier.FSx.Backup> resourceFactoryAction = null, string resourceName = null)
     {
         var factory = this.CreateSubFactory(() => new FSx.BackupFactory(resourceName, resourceFactoryAction));
@@ -24386,6 +24524,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new CodeBuild.BuildBatchFactory(resourceName, resourceFactoryAction));
         BuildBatchFactories.Add(factory);
+        return factory;
+    }
+
+    public CodeBuild.ReportFactory WithReport(Action<Humidifier.CodeBuild.Report> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new CodeBuild.ReportFactory(resourceName, resourceFactoryAction));
+        ReportFactories.Add(factory);
         return factory;
     }
 
@@ -24914,6 +25059,20 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public Connect.AnalyticsDashboardFactory WithAnalyticsDashboard(Action<Humidifier.Connect.AnalyticsDashboard> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new Connect.AnalyticsDashboardFactory(resourceName, resourceFactoryAction));
+        AnalyticsDashboardFactories.Add(factory);
+        return factory;
+    }
+
+    public Connect.AnalyticsWidgetFactory WithAnalyticsWidget(Action<Humidifier.Connect.AnalyticsWidget> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new Connect.AnalyticsWidgetFactory(resourceName, resourceFactoryAction));
+        AnalyticsWidgetFactories.Add(factory);
+        return factory;
+    }
+
     public Connect.ApprovedOriginFactory WithApprovedOrigin(Action<Humidifier.Connect.ApprovedOrigin> resourceFactoryAction = null, string resourceName = null)
     {
         var factory = this.CreateSubFactory(() => new Connect.ApprovedOriginFactory(resourceName, resourceFactoryAction));
@@ -24925,6 +25084,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new Connect.ContactFlowFactory(resourceName, resourceFactoryAction));
         ContactFlowFactories.Add(factory);
+        return factory;
+    }
+
+    public Connect.ContactFlowAliasFactory WithContactFlowAlias(Action<Humidifier.Connect.ContactFlowAlias> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new Connect.ContactFlowAliasFactory(resourceName, resourceFactoryAction));
+        ContactFlowAliasFactories.Add(factory);
         return factory;
     }
 
@@ -25317,6 +25483,20 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new Pinpoint.CampaignFactory(resourceName, resourceFactoryAction));
         PinpointCampaignFactories.Add(factory);
+        return factory;
+    }
+
+    public ConnectCampaignsV2.InstanceIntegrationFactory WithInstanceIntegration(Action<Humidifier.ConnectCampaignsV2.InstanceIntegration> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new ConnectCampaignsV2.InstanceIntegrationFactory(resourceName, resourceFactoryAction));
+        InstanceIntegrationFactories.Add(factory);
+        return factory;
+    }
+
+    public ConnectCampaignsV2.InstanceOnboardingFactory WithInstanceOnboarding(Action<Humidifier.ConnectCampaignsV2.InstanceOnboarding> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new ConnectCampaignsV2.InstanceOnboardingFactory(resourceName, resourceFactoryAction));
+        InstanceOnboardingFactories.Add(factory);
         return factory;
     }
 
@@ -27004,13 +27184,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new EC2.RouteTableFactory(resourceName, resourceFactoryAction));
         RouteTableFactories.Add(factory);
-        return factory;
-    }
-
-    public EC2.SecondaryNetworkFactory WithSecondaryNetwork(Action<Humidifier.EC2.SecondaryNetwork> resourceFactoryAction = null, string resourceName = null)
-    {
-        var factory = this.CreateSubFactory(() => new EC2.SecondaryNetworkFactory(resourceName, resourceFactoryAction));
-        SecondaryNetworkFactories.Add(factory);
         return factory;
     }
 
@@ -29170,6 +29343,20 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public IAM.WorkloadIdentityProviderFactory WithWorkloadIdentityProvider(Action<Humidifier.IAM.WorkloadIdentityProvider> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new IAM.WorkloadIdentityProviderFactory(resourceName, resourceFactoryAction));
+        WorkloadIdentityProviderFactories.Add(factory);
+        return factory;
+    }
+
+    public IAM.WorkloadIdentityTemplateFactory WithWorkloadIdentityTemplate(Action<Humidifier.IAM.WorkloadIdentityTemplate> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new IAM.WorkloadIdentityTemplateFactory(resourceName, resourceFactoryAction));
+        WorkloadIdentityTemplateFactories.Add(factory);
+        return factory;
+    }
+
     public IVS.AdConfigurationFactory WithAdConfiguration(Action<Humidifier.IVS.AdConfiguration> resourceFactoryAction = null, string resourceName = null)
     {
         var factory = this.CreateSubFactory(() => new IVS.AdConfigurationFactory(resourceName, resourceFactoryAction));
@@ -30038,6 +30225,20 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public Lambda.LayerFactory WithLambdaLayer(Action<Humidifier.Lambda.Layer> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new Lambda.LayerFactory(resourceName, resourceFactoryAction));
+        LambdaLayerFactories.Add(factory);
+        return factory;
+    }
+
+    public OpsWorks.LayerFactory WithOpsWorksLayer(Action<Humidifier.OpsWorks.Layer> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new OpsWorks.LayerFactory(resourceName, resourceFactoryAction));
+        OpsWorksLayerFactories.Add(factory);
+        return factory;
+    }
+
     public Lambda.LayerVersionFactory WithLayerVersion(Action<Humidifier.Lambda.LayerVersion> resourceFactoryAction = null, string resourceName = null)
     {
         var factory = this.CreateSubFactory(() => new Lambda.LayerVersionFactory(resourceName, resourceFactoryAction));
@@ -30175,13 +30376,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new LicenseManagerLinuxSubscriptions.SubscriptionProviderFactory(resourceName, resourceFactoryAction));
         SubscriptionProviderFactories.Add(factory);
-        return factory;
-    }
-
-    public LicenseManagerUserSubscriptions.LicenseServerEndpointFactory WithLicenseServerEndpoint(Action<Humidifier.LicenseManagerUserSubscriptions.LicenseServerEndpoint> resourceFactoryAction = null, string resourceName = null)
-    {
-        var factory = this.CreateSubFactory(() => new LicenseManagerUserSubscriptions.LicenseServerEndpointFactory(resourceName, resourceFactoryAction));
-        LicenseServerEndpointFactories.Add(factory);
         return factory;
     }
 
@@ -31305,6 +31499,20 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public ODB.AutonomousDatabaseFactory WithAutonomousDatabase(Action<Humidifier.ODB.AutonomousDatabase> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new ODB.AutonomousDatabaseFactory(resourceName, resourceFactoryAction));
+        AutonomousDatabaseFactories.Add(factory);
+        return factory;
+    }
+
+    public ODB.AutonomousDatabaseBackupFactory WithAutonomousDatabaseBackup(Action<Humidifier.ODB.AutonomousDatabaseBackup> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new ODB.AutonomousDatabaseBackupFactory(resourceName, resourceFactoryAction));
+        AutonomousDatabaseBackupFactories.Add(factory);
+        return factory;
+    }
+
     public ODB.CloudAutonomousVmClusterFactory WithCloudAutonomousVmCluster(Action<Humidifier.ODB.CloudAutonomousVmCluster> resourceFactoryAction = null, string resourceName = null)
     {
         var factory = this.CreateSubFactory(() => new ODB.CloudAutonomousVmClusterFactory(resourceName, resourceFactoryAction));
@@ -31547,13 +31755,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new OpsWorks.ElasticLoadBalancerAttachmentFactory(resourceName, resourceFactoryAction));
         ElasticLoadBalancerAttachmentFactories.Add(factory);
-        return factory;
-    }
-
-    public OpsWorks.LayerFactory WithLayer(Action<Humidifier.OpsWorks.Layer> resourceFactoryAction = null, string resourceName = null)
-    {
-        var factory = this.CreateSubFactory(() => new OpsWorks.LayerFactory(resourceName, resourceFactoryAction));
-        LayerFactories.Add(factory);
         return factory;
     }
 
@@ -32397,6 +32598,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
         return factory;
     }
 
+    public ResilienceHubV2.ScoringConfigurationFactory WithScoringConfiguration(Action<Humidifier.ResilienceHubV2.ScoringConfiguration> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new ResilienceHubV2.ScoringConfigurationFactory(resourceName, resourceFactoryAction));
+        ScoringConfigurationFactories.Add(factory);
+        return factory;
+    }
+
     public ResilienceHubV2.ServiceFunctionFactory WithServiceFunction(Action<Humidifier.ResilienceHubV2.ServiceFunction> resourceFactoryAction = null, string resourceName = null)
     {
         var factory = this.CreateSubFactory(() => new ResilienceHubV2.ServiceFunctionFactory(resourceName, resourceFactoryAction));
@@ -32408,6 +32616,13 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new ResilienceHubV2.SystemFactory(resourceName, resourceFactoryAction));
         SystemFactories.Add(factory);
+        return factory;
+    }
+
+    public ResilienceHubV2.TestTemplateFactory WithTestTemplate(Action<Humidifier.ResilienceHubV2.TestTemplate> resourceFactoryAction = null, string resourceName = null)
+    {
+        var factory = this.CreateSubFactory(() => new ResilienceHubV2.TestTemplateFactory(resourceName, resourceFactoryAction));
+        TestTemplateFactories.Add(factory);
         return factory;
     }
 
@@ -33549,13 +33764,6 @@ public class StackFactory : Features.Factories.Base.BaseFactory<Stack>, IHaveSta
     {
         var factory = this.CreateSubFactory(() => new SageMaker.MonitoringScheduleFactory(resourceName, resourceFactoryAction));
         MonitoringScheduleFactories.Add(factory);
-        return factory;
-    }
-
-    public SageMaker.MonitoringScheduleAlertFactory WithMonitoringScheduleAlert(Action<Humidifier.SageMaker.MonitoringScheduleAlert> resourceFactoryAction = null, string resourceName = null)
-    {
-        var factory = this.CreateSubFactory(() => new SageMaker.MonitoringScheduleAlertFactory(resourceName, resourceFactoryAction));
-        MonitoringScheduleAlertFactories.Add(factory);
         return factory;
     }
 

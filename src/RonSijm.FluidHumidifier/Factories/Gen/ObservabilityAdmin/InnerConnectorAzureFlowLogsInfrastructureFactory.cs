@@ -1,0 +1,80 @@
+// ReSharper disable InconsistentNaming
+// ReSharper disable UnusedMember.Global
+// ReSharper disable RedundantNameQualifier
+
+namespace RonSijm.FluidHumidifier.Factories.ObservabilityAdmin;
+
+public class InnerConnectorAzureFlowLogsInfrastructureFactory(Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureFlowLogsInfrastructure> factoryAction = null) : SubResourceFactory<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureFlowLogsInfrastructure>
+{
+
+    internal InnerConnectorCustomerManagedFactory CustomerManagedFactory { get; set; }
+
+    internal InnerConnectorAwsManagedFactory AwsManagedFactory { get; set; }
+
+    protected override Humidifier.ObservabilityAdmin.ConnectorTypes.AzureFlowLogsInfrastructure Create()
+    {
+        var azureFlowLogsInfrastructureResult = CreateAzureFlowLogsInfrastructure();
+        factoryAction?.Invoke(azureFlowLogsInfrastructureResult);
+
+        return azureFlowLogsInfrastructureResult;
+    }
+
+    private Humidifier.ObservabilityAdmin.ConnectorTypes.AzureFlowLogsInfrastructure CreateAzureFlowLogsInfrastructure()
+    {
+        var azureFlowLogsInfrastructureResult = new Humidifier.ObservabilityAdmin.ConnectorTypes.AzureFlowLogsInfrastructure();
+
+        return azureFlowLogsInfrastructureResult;
+    }
+    public override void CreateChildren(Humidifier.ObservabilityAdmin.ConnectorTypes.AzureFlowLogsInfrastructure result)
+    {
+        base.CreateChildren(result);
+
+        result.CustomerManaged ??= CustomerManagedFactory?.Build();
+        result.AwsManaged ??= AwsManagedFactory?.Build();
+    }
+
+} // End Of Class
+
+public static class InnerConnectorAzureFlowLogsInfrastructureFactoryExtensions
+{
+    public static CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, InnerConnectorCustomerManagedFactory> WithCustomerManaged(this InnerConnectorAzureFlowLogsInfrastructureFactory parentFactory, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null)
+    {
+        parentFactory.CustomerManagedFactory = new InnerConnectorCustomerManagedFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.CustomerManagedFactory);
+    }
+
+    public static CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, InnerConnectorAwsManagedFactory> WithAwsManaged(this InnerConnectorAzureFlowLogsInfrastructureFactory parentFactory, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null)
+    {
+        parentFactory.AwsManagedFactory = new InnerConnectorAwsManagedFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.AwsManagedFactory);
+    }
+
+    public static CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1>(this CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, WithCustomerManaged(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1>(this CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, WithCustomerManaged(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, T2, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1, T2>(this CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, T2> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithCustomerManaged(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, T2, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1, T2>(this CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, T2> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithCustomerManaged(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorAzureFlowLogsInfrastructureFactory, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1, T2>(this CombinedResult<T1, T2, InnerConnectorAzureFlowLogsInfrastructureFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithCustomerManaged(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, T2, T3, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1, T2, T3>(this CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, T2, T3> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithCustomerManaged(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, T2, T3, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1, T2, T3>(this CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, T2, T3> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithCustomerManaged(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorAzureFlowLogsInfrastructureFactory, T3, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1, T2, T3>(this CombinedResult<T1, T2, InnerConnectorAzureFlowLogsInfrastructureFactory, T3> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithCustomerManaged(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, InnerConnectorAzureFlowLogsInfrastructureFactory, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1, T2, T3>(this CombinedResult<T1, T2, T3, InnerConnectorAzureFlowLogsInfrastructureFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithCustomerManaged(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, T2, T3, T4, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1, T2, T3, T4>(this CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithCustomerManaged(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, T2, T3, T4, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1, T2, T3, T4>(this CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, T2, T3, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithCustomerManaged(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorAzureFlowLogsInfrastructureFactory, T3, T4, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1, T2, T3, T4>(this CombinedResult<T1, T2, InnerConnectorAzureFlowLogsInfrastructureFactory, T3, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithCustomerManaged(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, InnerConnectorAzureFlowLogsInfrastructureFactory, T4, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, InnerConnectorAzureFlowLogsInfrastructureFactory, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithCustomerManaged(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, InnerConnectorAzureFlowLogsInfrastructureFactory, InnerConnectorCustomerManagedFactory> WithCustomerManaged<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, InnerConnectorAzureFlowLogsInfrastructureFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithCustomerManaged(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, InnerConnectorAwsManagedFactory> WithAwsManaged<T1>(this CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, WithAwsManaged(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, InnerConnectorAwsManagedFactory> WithAwsManaged<T1>(this CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, WithAwsManaged(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, T2, InnerConnectorAwsManagedFactory> WithAwsManaged<T1, T2>(this CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, T2> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAwsManaged(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, T2, InnerConnectorAwsManagedFactory> WithAwsManaged<T1, T2>(this CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, T2> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAwsManaged(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorAzureFlowLogsInfrastructureFactory, InnerConnectorAwsManagedFactory> WithAwsManaged<T1, T2>(this CombinedResult<T1, T2, InnerConnectorAzureFlowLogsInfrastructureFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithAwsManaged(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, T2, T3, InnerConnectorAwsManagedFactory> WithAwsManaged<T1, T2, T3>(this CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, T2, T3> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAwsManaged(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, T2, T3, InnerConnectorAwsManagedFactory> WithAwsManaged<T1, T2, T3>(this CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, T2, T3> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAwsManaged(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorAzureFlowLogsInfrastructureFactory, T3, InnerConnectorAwsManagedFactory> WithAwsManaged<T1, T2, T3>(this CombinedResult<T1, T2, InnerConnectorAzureFlowLogsInfrastructureFactory, T3> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAwsManaged(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, InnerConnectorAzureFlowLogsInfrastructureFactory, InnerConnectorAwsManagedFactory> WithAwsManaged<T1, T2, T3>(this CombinedResult<T1, T2, T3, InnerConnectorAzureFlowLogsInfrastructureFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithAwsManaged(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, T2, T3, T4, InnerConnectorAwsManagedFactory> WithAwsManaged<T1, T2, T3, T4>(this CombinedResult<InnerConnectorAzureFlowLogsInfrastructureFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAwsManaged(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, T2, T3, T4, InnerConnectorAwsManagedFactory> WithAwsManaged<T1, T2, T3, T4>(this CombinedResult<T1, InnerConnectorAzureFlowLogsInfrastructureFactory, T2, T3, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAwsManaged(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorAzureFlowLogsInfrastructureFactory, T3, T4, InnerConnectorAwsManagedFactory> WithAwsManaged<T1, T2, T3, T4>(this CombinedResult<T1, T2, InnerConnectorAzureFlowLogsInfrastructureFactory, T3, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAwsManaged(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, InnerConnectorAzureFlowLogsInfrastructureFactory, T4, InnerConnectorAwsManagedFactory> WithAwsManaged<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, InnerConnectorAzureFlowLogsInfrastructureFactory, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAwsManaged(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, InnerConnectorAzureFlowLogsInfrastructureFactory, InnerConnectorAwsManagedFactory> WithAwsManaged<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, InnerConnectorAzureFlowLogsInfrastructureFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithAwsManaged(combinedResult.T5, subFactoryAction).T2);
+}

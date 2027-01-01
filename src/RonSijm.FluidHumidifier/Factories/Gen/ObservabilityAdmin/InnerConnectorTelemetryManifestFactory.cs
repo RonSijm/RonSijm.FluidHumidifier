@@ -1,0 +1,80 @@
+// ReSharper disable InconsistentNaming
+// ReSharper disable UnusedMember.Global
+// ReSharper disable RedundantNameQualifier
+
+namespace RonSijm.FluidHumidifier.Factories.ObservabilityAdmin;
+
+public class InnerConnectorTelemetryManifestFactory(Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifest> factoryAction = null) : SubResourceFactory<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifest>
+{
+
+    internal InnerConnectorTelemetryManifestInfrastructureFactory InfrastructureFactory { get; set; }
+
+    internal InnerConnectorTelemetryManifestSourceFactory SourceFactory { get; set; }
+
+    protected override Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifest Create()
+    {
+        var telemetryManifestResult = CreateTelemetryManifest();
+        factoryAction?.Invoke(telemetryManifestResult);
+
+        return telemetryManifestResult;
+    }
+
+    private Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifest CreateTelemetryManifest()
+    {
+        var telemetryManifestResult = new Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifest();
+
+        return telemetryManifestResult;
+    }
+    public override void CreateChildren(Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifest result)
+    {
+        base.CreateChildren(result);
+
+        result.Infrastructure ??= InfrastructureFactory?.Build();
+        result.Source ??= SourceFactory?.Build();
+    }
+
+} // End Of Class
+
+public static class InnerConnectorTelemetryManifestFactoryExtensions
+{
+    public static CombinedResult<InnerConnectorTelemetryManifestFactory, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure(this InnerConnectorTelemetryManifestFactory parentFactory, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null)
+    {
+        parentFactory.InfrastructureFactory = new InnerConnectorTelemetryManifestInfrastructureFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.InfrastructureFactory);
+    }
+
+    public static CombinedResult<InnerConnectorTelemetryManifestFactory, InnerConnectorTelemetryManifestSourceFactory> WithSource(this InnerConnectorTelemetryManifestFactory parentFactory, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null)
+    {
+        parentFactory.SourceFactory = new InnerConnectorTelemetryManifestSourceFactory(subFactoryAction);
+        return CombinedResultFactory.Create(parentFactory, parentFactory.SourceFactory);
+    }
+
+    public static CombinedResult<InnerConnectorTelemetryManifestFactory, T1, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1>(this CombinedResult<InnerConnectorTelemetryManifestFactory, T1> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, WithInfrastructure(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorTelemetryManifestFactory, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1>(this CombinedResult<T1, InnerConnectorTelemetryManifestFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, WithInfrastructure(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorTelemetryManifestFactory, T1, T2, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1, T2>(this CombinedResult<InnerConnectorTelemetryManifestFactory, T1, T2> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithInfrastructure(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorTelemetryManifestFactory, T2, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1, T2>(this CombinedResult<T1, InnerConnectorTelemetryManifestFactory, T2> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithInfrastructure(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorTelemetryManifestFactory, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1, T2>(this CombinedResult<T1, T2, InnerConnectorTelemetryManifestFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithInfrastructure(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorTelemetryManifestFactory, T1, T2, T3, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1, T2, T3>(this CombinedResult<InnerConnectorTelemetryManifestFactory, T1, T2, T3> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithInfrastructure(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorTelemetryManifestFactory, T2, T3, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1, T2, T3>(this CombinedResult<T1, InnerConnectorTelemetryManifestFactory, T2, T3> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithInfrastructure(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorTelemetryManifestFactory, T3, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1, T2, T3>(this CombinedResult<T1, T2, InnerConnectorTelemetryManifestFactory, T3> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithInfrastructure(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, InnerConnectorTelemetryManifestFactory, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1, T2, T3>(this CombinedResult<T1, T2, T3, InnerConnectorTelemetryManifestFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithInfrastructure(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorTelemetryManifestFactory, T1, T2, T3, T4, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1, T2, T3, T4>(this CombinedResult<InnerConnectorTelemetryManifestFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithInfrastructure(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorTelemetryManifestFactory, T2, T3, T4, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1, T2, T3, T4>(this CombinedResult<T1, InnerConnectorTelemetryManifestFactory, T2, T3, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithInfrastructure(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorTelemetryManifestFactory, T3, T4, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1, T2, T3, T4>(this CombinedResult<T1, T2, InnerConnectorTelemetryManifestFactory, T3, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithInfrastructure(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, InnerConnectorTelemetryManifestFactory, T4, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, InnerConnectorTelemetryManifestFactory, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithInfrastructure(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, InnerConnectorTelemetryManifestFactory, InnerConnectorTelemetryManifestInfrastructureFactory> WithInfrastructure<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, InnerConnectorTelemetryManifestFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithInfrastructure(combinedResult.T5, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorTelemetryManifestFactory, T1, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1>(this CombinedResult<InnerConnectorTelemetryManifestFactory, T1> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, WithSource(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorTelemetryManifestFactory, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1>(this CombinedResult<T1, InnerConnectorTelemetryManifestFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, WithSource(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorTelemetryManifestFactory, T1, T2, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1, T2>(this CombinedResult<InnerConnectorTelemetryManifestFactory, T1, T2> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithSource(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorTelemetryManifestFactory, T2, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1, T2>(this CombinedResult<T1, InnerConnectorTelemetryManifestFactory, T2> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithSource(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorTelemetryManifestFactory, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1, T2>(this CombinedResult<T1, T2, InnerConnectorTelemetryManifestFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, WithSource(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorTelemetryManifestFactory, T1, T2, T3, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1, T2, T3>(this CombinedResult<InnerConnectorTelemetryManifestFactory, T1, T2, T3> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithSource(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorTelemetryManifestFactory, T2, T3, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1, T2, T3>(this CombinedResult<T1, InnerConnectorTelemetryManifestFactory, T2, T3> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithSource(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorTelemetryManifestFactory, T3, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1, T2, T3>(this CombinedResult<T1, T2, InnerConnectorTelemetryManifestFactory, T3> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithSource(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, InnerConnectorTelemetryManifestFactory, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1, T2, T3>(this CombinedResult<T1, T2, T3, InnerConnectorTelemetryManifestFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, WithSource(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<InnerConnectorTelemetryManifestFactory, T1, T2, T3, T4, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1, T2, T3, T4>(this CombinedResult<InnerConnectorTelemetryManifestFactory, T1, T2, T3, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithSource(combinedResult.T1, subFactoryAction).T2);
+    public static CombinedResult<T1, InnerConnectorTelemetryManifestFactory, T2, T3, T4, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1, T2, T3, T4>(this CombinedResult<T1, InnerConnectorTelemetryManifestFactory, T2, T3, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithSource(combinedResult.T2, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, InnerConnectorTelemetryManifestFactory, T3, T4, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1, T2, T3, T4>(this CombinedResult<T1, T2, InnerConnectorTelemetryManifestFactory, T3, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithSource(combinedResult.T3, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, InnerConnectorTelemetryManifestFactory, T4, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, InnerConnectorTelemetryManifestFactory, T4> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithSource(combinedResult.T4, subFactoryAction).T2);
+    public static CombinedResult<T1, T2, T3, T4, InnerConnectorTelemetryManifestFactory, InnerConnectorTelemetryManifestSourceFactory> WithSource<T1, T2, T3, T4>(this CombinedResult<T1, T2, T3, T4, InnerConnectorTelemetryManifestFactory> combinedResult, Action<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource> subFactoryAction = null) => new (combinedResult, combinedResult, combinedResult, combinedResult, combinedResult, WithSource(combinedResult.T5, subFactoryAction).T2);
+}
